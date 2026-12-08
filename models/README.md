@@ -1,37 +1,65 @@
 # 电动工具竞品型号库
 
-> 竞品型号参数库：30 个品牌文件、8790 条型号 + 产品图，按 **21 家公司**（东成集团单列 + 国内 10 家 + 国外 10 家）组织，用来做选型对比和安规判定前的参数确认。
-> 每个公司 sheet 下按子品牌分组（泉峰含大有 / 福莱克斯 / EGO / SKIL，SBD 含史丹利 / 得伟，TTI 含美沃奇 / RYOBI / AEG，东成集团含东成 / DCA / DCK / dongcheng）。
-> 最后更新：2026-11-23（竞品手工具附件图库收尾：17 品牌 / 9373 型号 / 10806 图，详见「二·补二」；整机型号库本身仍停在 2026-11-12 的 8790 条口径）
-> 上一轮：2026-11-12（补采安海 Einhell 733 条，国外 10 家全部落地；30 个品牌 logo 按 `logo.<品牌>` 归集；静态门户 `知识库/` 上线；清理无效品牌占位）
-> 历史快照：2026-11-10（21 品牌 / 5263 条，新增牧田等 4 个国外品牌、格力博重爬、图片去重 + 缩略图重建）
+> 竞品型号参数库：**45 个品牌 JSON / 10895 条型号** + 产品图，图谱 221 个品牌中 **35 个已入库**；按集团/家族（35 个集团）组织，用来做选型对比和安规判定前的参数确认。
+> 页面已拆成两页：`index.html` = **首页**（大标题 + 多品牌横幅 + 集团商标卡片 + 独立品牌区 + **品牌总览 221 品牌平铺可点**）；`查询.html` = **型号查询**（离线，双击即用）。
+> 最后更新：2026-12-08（**品牌弹窗升级 + 新版总表落地**：下载文件夹《电动工具品牌集团归属总表 (1).xlsx》新增「国家/地区、主营产品、品牌简介」列（101 条，含创立年份/平台/定位的详版简介），导出为 `型号数据/_品牌集团归属总表.json`（102 品牌，含国家/官网/状态/主营/简介）；`build_homepage_intro.py` 增加 GT_ALIAS 别名映射，把详版简介与主营产品注入 BD（图谱名→总表名以别名对齐，如 STANLEY 史丹利→STANLEY、东成→东成 DongCheng）。**弹窗现在显示：品牌简介 + 主营产品两段正文 + 底部官网地址链接 + 查询数据链接**（`查询.html?q=<lib>`，必须用型号库品牌名 lib 才命中——14 个品牌用图谱英文名搜不到，已改优先 lib；实测 Milwaukee→美沃奇 101 条命中）。终检：BD 221 / 简介 91 / 主营产品 89 / 官网 86 / img 断链 0；Edge 实测弹窗渲染与查询跳转正常）
+> 同日集团 Logo 高清替换：Atlas Copco / 宁波大叶 / 浙江博大 BODA 原集团图是 favicon（48×48 / 32×32 / 32×32），已分别换成 Atlas Copco Group 官网 1600×449 PNG、DAYE 官方标识 989×498 JPEG、博大官网 Logo 去噪放大 772×210 PNG；旧 ico 与原噪点图备份在 `图片数据/groups/_低清备份_20261208/`，`_group_logos.json` 已同步。Edge 实测三张卡自然尺寸 1600×449 / 989×498 / 772×210，35 个集团 Logo 零断链，首页 BD 221 / 简介 91 / 主营产品 89 / 官网 86 不变）
+> 同日官网入口纠错：`build_homepage_intro.py` 新增 `SITE_FIX` 已核验纠正表，优先级为「品牌真入口 > 已核验纠正 > 总表官网兜底」。修正 IRWIN→irwintools.com、Desoutter→desouttertools.com、HOTO→hototools.com、Steinel→steinel.de、LISTA→listastorage.com；同名异业站 Crescent→crescenttool.com、Lufkin→Crescent 卷尺目录、Wiss→Crescent 剪切目录、Sioux→Snap-on 中国品牌页；Arrow/SK/Goldblatt→arrowtoolgroup.com 对应目录；Cleco→clecotools.com（cleco.com 反爬）；并修正总表把大叶 DAYE 误填成大艺 jsdayi.cn 的错误（改为 daye-group.com）。KRESS/Chicago Pneumatic/fischer/Weller 同步落到地区产品目录。弹窗“官网说明”显示纠正原因；未复核的总表兜底从 46 条降到 27 条；第二轮又逐站核验 27 个品牌，实质改域名 ProTeam→proteam.emerson.com、Atlas Copco→atlascopco.com.cn/zh-cn、SPIT→spitpaslode.fr/en、KEYANG 科本→keyangtools.com，其余 23 个保留原域名并标注「已核验」，总表官网兜底清零。7 个缺口 Logo 已由用户提供并从下载目录落盘为 `logo.LENOX.png`、`logo.Weller.png`、`logo.Bahco.png`、`logo.GearWrench.png`、`logo.Crescent.png`、`logo.Amprobe.png`、`logo.STABILA.png`；其中 6 个在首页 221 品牌内自动引用，Amprobe 不在 221 图谱内仅入库备用。BD 221 / 官网 86 / img 断链 0 不变）
+> 同日命名规范化：型号数据 JSON 文件名与 `图片数据/images/<品牌>/` 目录统一为 **国外品牌英文、国内品牌中文**——牧田→Makita、史丹利→Stanley、得伟→DEWALT、安海→Einhell、博世→Bosch、麦太保→Metabo、费斯托→Festool、泛音→FEIN、高壹工机→HiKOKI、喜利得→Hilti、美沃奇→Milwaukee、福莱克斯→FLEX（FLEX 德国品牌，logo/首页早已用英文）；东成与 dongcheng 是**两个不同站点，分开保留**；DCA/DCK/EGO/SKIL 按既有约定保留英文。补采 JSON 已全部并入主数据并归档（17 个，与主数据 100% 重复），**一品牌一个 JSON**。迁移脚本 `电动工具爬虫/migrate_brand_naming.py` + `fix_flex_naming.py`，备份与回滚清单在 `_备份_品牌命名_20261208/`。终检：45 JSON / 10895 条、10760 条 local_image 零失效、缩略图索引 15835 条零失效、查询页 10759 条带图、首页零断链）
+> 同日早轮：首页三段式：一集团 / 二独立品牌 / **三品牌总览 221 品牌按集团平铺，点击弹窗看简介**；集团简介整齐键值网格；商标命名规范：**国外品牌英文 `logo.<英文>`、国内品牌中文 `logo.<中文>`**；集团真标 35/35、品牌 logo 41 张；品牌真入口映射扩到 **42 条、首页注入 40/221**；简介 82/221；SKIL/牧田改走官方源站补素材；首页横幅支持 webp 且去重，零断链零占位）
+> 上一轮：2026-12-07（「一品牌一爬虫」并发补采：Black+Decker 500 / Craftsman 73 / INGCO 28 / Paslode 3 条；新增 14 张官网首页宣传图、28 个集团商标；修正博世错 logo（原来误抓成 WWF 熊猫图）；首页与查询页拆分）
+> 更早：2026-11-23（竞品手工具附件图库收尾：17 品牌 / 9373 型号 / 10806 图，详见「二·补二」）
+> 历史快照：2026-11-12（补采安海 Einhell 733 条，国外 10 家全部落地；30 个品牌 logo 按 `logo.<品牌>` 归集；静态门户 `知识库/` 上线）
+> 同日晚（七库首页架构）：本库 `index.html` 仍严格保持三段式（集团 / 独立品牌 / 品牌总览），只把顶部导航扩充为 `← 知识库首页`、`首页`、`查询数据`、`型号数据`、`库说明`、`品牌图谱 Excel`；根目录 `index.html` 的七张卡片现在进入各分库首页，根目录 `query/data/models.js` 已同步为 **10895 行 / 34 个有数据品牌**。其余六个分库首页由 `知识库/_脚本/build_kb_homepages.py` 生成，本库首页继续由 `电动工具爬虫/build_homepage_intro.py` 生成，二者互不覆盖。
 
 ## 一、这个库是什么
 
+> **当前实测（2026-12-08 弹窗升级 + 命名规范化后）**：45 个品牌 JSON / **10895 条型号**；35 个 images 品牌目录；原图 `图片数据/images/`；缩略图索引 **15835 条**、文件零失效；查询页 `models.js` **10895 行 / 34 品牌 / 10759 条带图**；首页 `BD 221 / 简介 91 / 主营产品 89 / 官网 86 / 总表官网兜底 0 / img 断链 0`。下文表格中的图片数、缩略图数、查询页可显示数为各历史轮次快照，以本行为准。
+
 | 项 | 内容 |
 |---|---|
-| 数据来源 | 30 个品牌站点/官网产品页，`电动工具爬虫/` 下的 `crawler_*.py` |
-| 型号总数 | **8790 条**（含东成 B2B 商城型号 639 条、安海 733 条） |
-| 组织维度 | **21 家公司**：东成集团（单列，不占国内名额）+ 国内 10 家 + 国外 10 家（含安海 Einhell，733 条） |
+| 数据来源 | 45 个品牌站点/官网产品页：`电动工具爬虫/` 下 `crawler_*.py`（旧）+ `crawl_one_brand.py`（一品牌一爬虫，2026-12-07 起） |
+| 型号总数 | **10895 条**（原 8790；本轮新增 Black+Decker 500、Craftsman 73、INGCO 28、Paslode 3，及 SKIL/格力博补采） |
+| 组织维度 | **35 个集团/家族**（品牌图谱口径）；库内 34 个品牌文件有数据，图谱 221 品牌中 35 个已覆盖 |
 | 子品牌归并 | 泉峰 = 大有 + 福莱克斯 + EGO + SKIL；TTI = 美沃奇 + RYOBI + AEG；SBD = 史丹利 + 得伟；东成集团 = 东成 / DCA / DCK / dongcheng |
 | 分类清单 | `型号数据/品牌分类.json`（公司维度，含官网、TTI 归属、待补公司清单） |
-| 图片 | 原图统一存放 `图片数据/images/<品牌>/`（10885 张，含 `东成系列` 等嵌套目录），品牌 logo 在 `图片数据/brands/logo.<品牌>.*`；缩略图 8784 文件 / 48.6 MB（索引 13057 条，按内容 md5 全局去重，跨品牌同图只存一份），查询页 8569 条型号可显示图片（占 8790 的 97.5%）。**坏图已清零**：修复了下载脚本 JPEG 魔数误判 bug，救回 1384 张误判失败 + 288 张坏图。东成缺图已从 167 降至 141（本地东成系列图库回填 20 + 东成官网 API 重爬 7）；剩余整机缺口 34 个（空压机/角磨机/冲击扳手/钉枪/投线仪等，实测东成官网在售 435 产品中无此品类，无法爬取，见 `型号数据/东成整机缺图清单.csv`）+ 配件 106 个不计缺口；中坚已全部补齐：原缺 37 个型号是当年爬虫只认 `/uploads/image/` 路径、漏掉了官网列表页的 `/uploads/homes/` 封面图，重爬列表页后 95/95 有图（原文件备份为 `.bak`）。全库剩余缺口为东成整机 34 个 + 配件 106 个（见上）。已把最新 `型号数据/`、`图片数据/缩略图库/`、`查询数据/models.js` 导入 `company/gongchengbu`（查询页直接生效）与 `company/tool-test-assistant`（`public/kb/` + 主界面 8,790 条；列表用 320px 缩略图、详情用 1024px 大图，由该仓库 `tools/inject_kb.py` 生成） |
+| 品牌资料表 | `型号数据/_品牌集团归属总表.json`（102 品牌，源自下载文件夹《电动工具品牌集团归属总表 (1).xlsx》，含国家/官网/官网状态/主营产品/品牌简介；首页品牌弹窗用详版简介与主营产品） |
+| 图片 | 原图统一存放 `图片数据/images/<品牌>/`（10885 张，含 `东成系列` 等嵌套目录），品牌 logo 在 `图片数据/brands/logo.<品牌>.*`，**命名规则：国外品牌用英文名（如 `logo.Makita.png`/`logo.FEIN.png`/`logo.HomeDepot.png`），国内品牌用中文名（如 `logo.东成.png`/`logo.宝时得.png`/`logo.泉峰.png`）；DCA/DCK 作为东成子品牌代号保留英文**；缩略图 8784 文件 / 48.6 MB（索引 13057 条，按内容 md5 全局去重，跨品牌同图只存一份），查询页 8569 条型号可显示图片（占 8790 的 97.5%）。**坏图已清零**：修复了下载脚本 JPEG 魔数误判 bug，救回 1384 张误判失败 + 288 张坏图。东成缺图已从 167 降至 141（本地东成系列图库回填 20 + 东成官网 API 重爬 7）；剩余整机缺口 34 个（空压机/角磨机/冲击扳手/钉枪/投线仪等，实测东成官网在售 435 产品中无此品类，无法爬取，见 `型号数据/东成整机缺图清单.csv`）+ 配件 106 个不计缺口；中坚已全部补齐：原缺 37 个型号是当年爬虫只认 `/uploads/image/` 路径、漏掉了官网列表页的 `/uploads/homes/` 封面图，重爬列表页后 95/95 有图（原文件备份为 `.bak`）。全库剩余缺口为东成整机 34 个 + 配件 106 个（见上）。已把最新 `型号数据/`、`图片数据/缩略图库/`、`查询数据/models.js` 导入 `company/gongchengbu`（查询页直接生效）与 `company/tool-test-assistant`（`public/kb/` + 主界面 8,790 条；列表用 320px 缩略图、详情用 1024px 大图，由该仓库 `tools/inject_kb.py` 生成） |
 | 用途 | 竞品参数对比、按型号查规格、给测试选样品 |
 
 ## 二、目录里有什么
 
 ```
-型号数据/                        ★ 产品数据：30 个品牌 JSON、品牌分类.json、总表 xlsx、URL 缓存与日志
+型号数据/                        ★ 产品数据：45 个品牌 JSON、品牌分类.json、总表 xlsx、URL 缓存与日志
+  _品牌爬虫配置.json             一品牌一爬虫配置（官网/产品页/集团/模式/脚本/logo/输出）
+  _并发爬虫结果.json             并发补采逐品牌结果（型号数、图片数、状态、日志）
+  _爬虫日志/<品牌>.log           每个品牌一份独立日志
 图片数据/                        ★ 图片：images/<品牌>/ 产品原图，brands/ 品牌 logo（logo.<品牌>.*），缩略图库/ 320px WebP 与索引
+  brands/_品牌拼接横幅.jpg       首页横幅（各官网首页宣传图拼接，14 品牌）
+  groups/<集团名>.<ext>          集团商标（35 个全部真图，0 占位；此前 7 个占位已用 Wikimedia/官网/brands 现有 logo 替换）
+  banners/<品牌>.jpg             各官网首页宣传图素材（14 张）
   竞品手工具附件图库/            独立子库：17 品牌 / 9373 型号 / 10806 图（2026-11-23 收尾，详见「二·补二」）
-查询数据/models.js              查询.html 的全量数据源（8790 行）
+查询数据/models.js              查询.html 的全量数据源（10895 行）
 查询知识库/                      单文件查询知识库 md（每库一份）
 电动工具爬虫/                    爬虫与构建脚本（本身不再存数据）
   common.py                     OUTPUT_DIR / IMAGE_BASE_DIR 指向上面两个目录
   fetch_missing_images.py       补图：官网直链 -> 图片数据/images/<品牌>/ 并回填 local_image
   build_query_kb.py             重建 models.js + 四库单文件 md
   build_thumbs.py / crawl_brand_logos.py / crawler_*.py
-查询.html                       离线查询页
+  ── 2026-12-07 新增（见「二·补三」）──
+  build_crawler_config.py       生成「一品牌一爬虫」配置
+  crawl_one_brand.py            单品牌 worker（Shopify / JSON-LD / 产品列表 + logo + 图片）
+  crawl_all_brands.py           并发调度器（每品牌一个独立进程 + 独立日志）
+  merge_supplement.py           合并各品牌补采数据进主库 + 补图
+  fetch_banner_photos.py        抓各官网首页宣传图 -> 图片数据/banners/
+  fetch_group_logos.py          抓集团商标 -> 图片数据/groups/（并修正抓错的品牌 logo）
+  build_homepage_intro.py       生成首页 index.html + 把 查询.html 还原成纯查询页
+  build_brand_map_excel.py      生成品牌图谱 Excel（集团总表 / 图谱对照 / 缺口 / 全量型号 / 独立品牌区）
+  report_missing_assets.py      生成《待补商标与型号清单.md》
+index.html                      ★ 首页：品牌图谱（大标题 + 横幅 + 集团商标卡片）
+查询.html                       型号查询页（纯查询，离线可用）
+待补商标与型号清单.md            ★ 需要人工补的商标图 / 型号清单
+电动工具品牌图谱与型号库对照.xlsx  35 集团总表 / 221 图谱品牌对照 / 缺口 / 10895 条全量型号
 产品目录/ 竞品信息/ 型号数据库/   历史资料（PDF 目录、年报、早期 xlsx）
 ```
 
@@ -46,7 +74,7 @@
 | 品牌 logo | `图片数据/brands/` | `logo.<品牌>.<ext>` |
 
 - `common.py` 的 `OUTPUT_DIR` / `IMAGE_BASE_DIR` 已指向这两个目录；新爬虫直接 `from common import OUTPUT_DIR, IMAGE_BASE_DIR` 即可。
-- 爬虫跑完执行 `python fetch_missing_images.py` 补齐只有官网直链的图片，并把 `local_image` 回填成相对本库根目录的路径（如 `图片数据/images/安海/xxx.jpg`）；失败明细写 `型号数据/_图片下载失败.json`。
+- 爬虫跑完执行 `python fetch_missing_images.py` 补齐只有官网直链的图片，并把 `local_image` 回填成相对本库根目录的路径（如 `图片数据/images/Einhell/xxx.jpg`）；失败明细写 `型号数据/_图片下载失败.json`。
 - 需要查询页显示图片时再跑 `python build_thumbs.py` 重建缩略图索引。
 - 2026-11-12 已把历史 JSON 里 4022 条失效的绝对路径 `local_image` 修成有效相对路径。
 
@@ -75,6 +103,88 @@
   - 博深全量扩容：需等 WAF 冷却后重抓 4 个分类页 + 60 个详情页，半小时以上。
   - 捷科 JETECH / 绿林 Greener：目录为空，动态加载 / CDN 567 未攻克；富世华建筑站为 SPA 未抓。
 - **续跑方式**：改 `_scripts/crawl_sata_v2.py` 第 60 行 `CATS` 后增量跑（已抓型号自动跳过）；跑完执行 `_scripts/summary_comp.py` 重出汇总与联系表。`cleanup_imgs.py` 会按尺寸删图且同时扫描 `供应商图库/`，非必要不要跑。
+
+## 二·补三 一品牌一爬虫 + 首页/查询页拆分（2026-12-07）
+
+### 1）页面结构
+
+| 文件 | 作用 |
+|---|---|
+| `index.html` | **首页**：大标题（居中）→ 多品牌横幅照片 → 统计平铺 → 集团卡片（**上半部品牌图片铺满，下半部信息介绍，品牌标题居中**）；导航可跳到查询页与 Excel |
+| `查询.html` | **型号查询页**：纯查询（搜索、筛选、型号详情、跨库跳转），离线可用，顶部有「首页」入口 |
+| `电动工具品牌图谱与型号库对照.xlsx` | 6 个 Sheet：集团总表 / 图谱品牌对照 / 型号库缺口 / 全量型号明细 / 口径与来源 / 独立品牌区 |
+
+首页素材来源：横幅由 `图片数据/banners/<品牌>.jpg`（各官网首页宣传实拍图，14 张）拼接成 `图片数据/brands/_品牌拼接横幅.jpg`；官网只给了企业形象宽条图（如东成握手横幅）时，自动换成该品牌产品图；横幅品牌名在图块下方**居中**。卡片优先用 `图片数据/groups/<集团名>.<ext>` 的**集团商标**（TTI、泉峰、博世集团等 35 个），没有集团图才退回品牌 logo / 产品图。顶部导航（库名 + 首页 / 型号查询 / 品牌图谱 Excel）整体**居中**。
+
+### 2）一品牌一爬虫
+
+```bash
+cd 电动工具爬虫
+python build_crawler_config.py                       # 生成/刷新 _品牌爬虫配置.json
+python crawl_all_brands.py --scope gap --workers 4 --download-images   # 并发跑缺口品牌
+python crawl_all_brands.py --brands ECHO,Craftsman --workers 1        # 只重跑指定品牌
+python merge_supplement.py --download                # 补采数据合并进主库 + 补图
+```
+
+- **一个品牌一个进程**：调度器给每个品牌单独起 `crawl_one_brand.py`（有历史专用脚本的品牌直接跑 `crawler_*.py`），互不覆盖、失败可单独重跑。
+- **四种模式**：`legacy`（已有专用脚本）/ `shopify`（`/products.json` 全量）/ `auto`（自动探测 Shopify → JSON-LD → 产品列表页 + 详情页）/ `logo`（只补商标）。
+- **产物**：型号 → `型号数据/<品牌>_补采产品数据.json`；图片 → `图片数据/images/<品牌>/`；logo → `图片数据/brands/logo.<品牌>.*`；日志 → `型号数据/_爬虫日志/<品牌>.log`；汇总 → `型号数据/_并发爬虫结果.json`。
+- **本轮结果**：15 个缺口品牌并发（5 并发），Black+Decker 500、Craftsman 73、INGCO 28、Paslode 3 条入库；其余 12 个（ECHO / Husqvarna / Kobalt / Husky / HDX / Snap-on / Ridgid / Paslode 部分 / Gardena / Panasonic / Dremel / Werner）官网是 SPA / 反爬 / 无结构化产品页，需人工定位型号目录。
+
+### 3）商标与横幅素材
+
+```bash
+python fetch_banner_photos.py --refresh   # 抓 14 个官网首页宣传图 -> 图片数据/banners/
+python fetch_group_logos.py --refresh     # 抓 35 个集团商标 -> 图片数据/groups/，并修正抓错的品牌 logo
+python build_homepage_intro.py            # 刷新首页 index.html
+```
+
+- **集团商标优先**：TTI、泉峰 Chervon、博世集团、牧田、喜利得、费斯托、史丹利百得、东成、宝时得、Husqvarna 等逐个集团从集团官网取真图。
+- **7 个占位集团已全部清零（2026-12-07）**：
+  - SBD 史丹利百得、WernerCo、Vontier/Fortive：用已落盘的 `groups/<集团名>.png` 真图（此前脚本仍引用旧 `.svg` 导致断链，已同步修 `_group_logos.json` 缓存）。
+  - Ingersoll Rand：Wikimedia Commons `Ingersoll Rand logo.svg` 真商标。
+  - GreatStar 巨星科技：`en.greatstartools.com` 官网 logo 缩放为 1200×267 PNG。
+  - Panasonic / Chervon 泉峰 / 锐奇 KEN：`图片数据/brands/` 已有 `logo.Panasonic.png` / `logo.EGO.png`（泉峰旗下）/ `logo.锐奇.png`，直接复制成 `groups/<集团名>.png`；旧文字占位 SVG 已移入 `_备份_商标_20261207/groups/`（`.bak`）。
+  - 重跑 `python build_homepage_intro.py` 后首页 35 个集团卡片全部真图、零断链、零「待人工替换」文字。
+- **已修正错误 logo**：`logo.Bosch` 原误抓成 WWF 熊猫宣传图，已换成博世官方标志；Black+Decker / DEWALT / Stanley / Milwaukee 一并重抓。首页曾断链的 `logo.DEWALT.png` / `logo.Hilti.png` / `logo.Einhell.png` 从 `_备份_商标_20261207/brands/` 恢复到 `图片数据/brands/`。
+
+### 4）人工待办
+
+`待补商标与型号清单.md`（由 `report_missing_assets.py` 生成）列出：**抓不到的集团商标 0（已清零）**、缺 logo 的图谱品牌（177，已从备份补回 CRAFTSMAN/DCA/DCK 3 张，本轮又补入 SKIL）、型号仍为空的品牌（185）、规格稀疏需重爬的品牌（5）、本轮并发补采逐品牌结果。剩余缺口主要是官网 SPA/反爬/无结构化产品页，非本地文件可解；补完图后重跑 `build_homepage_intro.py` 即可刷新首页。
+
+## 二·补三·补 集团入口 ≠ 品牌真入口（2026-12-08，重要）
+
+用户指出：集团官网只是入口页（公司简介/品牌导航），**必须找分品牌的真正产品站**才爬得到型号。实测对比：
+
+| 集团入口（无产品目录） | 品牌真入口（有产品目录） | 项 |
+|---|---|---|
+| `dongcheng.com`（公司简介 + 访问东成/DCA/DCK） | `dongcheng-tool.com`（东成品牌站，直流/交流/测量/气动等九大品类） | 东成 |
+| `dongcheng.com` | `dcatools.com`（DCA）、`dcktool.com`（DCK）、`dongchengtool.com`（国际站，无连字符） | 东成子品牌 |
+| `stanleyblackanddecker.com`（SBD 集团） | `stanleytools.com`（STANLEY 品牌站，产品目录 `/en-us/products/hand-tools`） | 史丹利 |
+| `bosch.com`（集团） | `bosch-professional.com`（专业工具站）/ `boschtools.com`（北美） | 博世 |
+| `makita.com`（集团/IR） | `makitatools.com`（产品站） | 牧田 |
+| `hilti.group`（集团） | `hilti.com`（产品站） | 喜利得 |
+| `ttigroup.com`（集团） | `milwaukeetool.com` / `ryobitools.com` / `aeg-powertools.eu`（三个品牌各自独立） | TTI |
+| `chervongroup.com`（集团） | `egopowerplus.com` / `flex-tools.com` / `skil.com`（三个品牌各自独立） | 泉峰 |
+| `positecgroup.com`（集团；注意 `positec.com` 是加拿大 POS 公司，非宝时得） | `worx.com` / `worx.cn`（WORX 品牌站） | 宝时得 |
+| `globetools.com`（上市主体） | `greenworkstools.com`（品牌站） | 格力博 |
+| `husqvarnagroup.com`（集团） | `husqvarna.com`（品牌站） | 富世华 |
+| `einhell.com`（集团+品牌门户） | `einhell.de`（纯产品目录） | 安海 |
+
+- **落盘**：`型号数据/_品牌真入口对照.json`（42 条：集团入口/品牌真入口/产品页/备注）、`型号数据/_品牌真入口验证.json`（实测状态与标题；HTTP 200 共 37 条，另 DCA/麦太保/泛音 403、史丹利 000、Black+Decker 429 均为反爬/限流，入口域名本身已核对）。
+- **脚本已同步**：`probe_site_assets.py`（logo/banner 探测）与 `probe_brand_sites.py`（型号探测）的 SITES 已把集团入口换成品牌真入口；东成/史丹利/博世/牧田/格力博/FLEX/麦太保/安海等全部改正。
+- **效果**：旧域名 `stanleyworks.com` 超时，换成 `stanleytools.com` 后成功抓到 STANLEY 黄底黑字 logo；东成真入口抓到新 banner（1.4MB）。批量补爬 11 个品牌：AEG/EGO/安海/美沃奇/费斯托/格力博/东成抓到 banner，9/10 成功。SKIL 官网 429 限流、牧田产品页 500，浏览器探测均超时；改从官方源站 `prod-obs.skil.com` 与 `makitatools.com` CDN 直接落盘 `logo.SKIL.svg` / `SKIL.jpg`（3840×1700）/ `牧田.webp`（1920×800），并同步 `图片数据/banners/_banner_sources.json` 到 17 条。
+- **首页品牌总览已接入真入口**：221 品牌中 **40 个**弹窗新增「品牌官网」可点链接（东成→dongcheng-tool.com、史丹利→stanleytools.com、Bosch→bosch-professional.com、Makita→makitatools.com、Hilti→hilti.com、Craftsman/Dremel/ECHO/Gardena/INGCO/Paslode/Snap-on/Werner、国内 YAT/DEVON/TOPSUN/大艺/得力/博大/锐奇等），其余 181 个为子品牌无独立官网或入口仍在核对。数据由 `build_homepage_intro.py` 从 `型号数据/_品牌真入口验证.json` 内嵌，匹配同时看图谱品牌名与「型号库品牌」列。
+- **第二轮 27 个总表官网兜底清零（2026-12-08）**：对 Oreck/Vax/Hoover/Dirt Devil/LENOX/PORTER-CABLE/BOSTITCH/RIDGID/KlauKe/GREENLEE/ProTeam/SPIT/Atlas Copco/SATA/GearWrench/FLUKE/TANOS/SHAPER/BAHCO/ROCKWELL/SHOP-VAC/BeA/WORKPRO/ZARGES/Weather Guard/STABILA/KEYANG 科本逐个检索官网或抓取页面后写入 `SITE_FIX`。**4 个改域名**：ProTeam→`proteam.emerson.com`（proteam.com 非官方入口）、Atlas Copco→`atlascopco.com.cn/zh-cn`（原 group 站是集团营销页）、SPIT→`spitpaslode.fr/en`（原域名是 ITW 品牌地图）、KEYANG 科本→`keyangtools.com`（原 keyang.com 是公司总部站）；其余 23 个确认为品牌产品站并标注「已核验」。403/429/反爬只算站点存在证据，不据此判无官网。重建后 BD 221 / 官网 86 / 总表官网兜底 0 / img 断链 0。
+- **首页横幅**：`build_homepage_intro.py` 现在识别 jpg/jpeg/png/webp，按品牌去重（webp 优先）并按重点品牌排序，避免费斯托旧 "Festool SERVICE" 图与新官网图重复；拼接横幅仍为 `图片数据/brands/_品牌拼接横幅.jpg`（2400×380）。`probe_site_assets.py` 保存 banner 时自动回写 `_banner_sources.json`。
+- **易混点**：Metabo（德国 `metabo.com`）≠ Metabo HPT（原日立工机 `metabo-hpt.com`）；HiKOKI 原日立工机 2018 改名，老 `hitachi-powertools.*` 是历史域名；AEG 产品目录在 `aeg-powertools.eu/en-eu`，北美无 AEG 产品线。
+
+## 二·补四 官网可达性探测（2026-12-07）
+
+- 脚本 `probe_site_assets.py` 内 `SITES` 共 **126 个官网候选**（品牌 + 集团），用并发 curl 探测首页；结果落盘 `型号数据/_图谱品牌官网可达性.json`（含品牌/官网/HTTP 状态）。
+- **可达 84/126（67%）**：HTTP 200 正常 72、403 反爬但站点存活 10（Panasonic/麦太保/Home Depot/Steinel/STABILA/holmatro/KlauKe/steinel/TITAN/WALLY）、429 限流 2（Ingersoll Rand/LEISTER）。
+- **不可达 42**：多为域名失效/代理拦截/证书问题（DCA、DCK、博大、史丹利、锐奇、Chervon 旧域、GreatStar 旧域、大量德国小品牌）。403/429 用浏览器或官网 alternate 域仍可抓 logo/banner。
+- 注意：图谱 221 品牌并非都有独立官网（多数为集团旗下子品牌），126 个候选是"能对应到独立域名"的那部分；`probe_site_assets.py --only <品牌>` 可用有头 Edge 抓具体站点的 logo/banner。
 
 ## 三、现状（实测数字）
 
@@ -206,6 +316,8 @@
 - [ ] 缩略图可再压（`--side 240 --quality 65` 可再省一半）
 - [x] **查询知识库补齐**：原上传包已改名，用 `build_query_kb.py` 重建为 30 品牌 / 8790 条全量 md 包，并生成单文件合并版
 - [x] **竞品手工具附件图库收尾**（2026-11-23）：17 品牌 / 9373 型号 / 10806 图，汇总与说明已刷新，详见「二·补二」
+- [x] **首页商标收尾**（2026-12-07）：集团商标缺口 7→0（35 个集团卡片全部真图）；首页零断链、零占位文字；3 张断链品牌 logo（DEWALT / Hilti / 安海）从备份恢复；`待补商标与型号清单.md` 已重跑
+- [ ] **剩余缺口（非本地文件可解）**：178 个图谱品牌缺 logo、185 个品牌型号为空、5 个品牌规格稀疏——官网 SPA/反爬/无结构化产品页，需逐个定位型号目录或用有头浏览器，见 `待补商标与型号清单.md`
 
 ## 五、怎么重建
 
@@ -267,7 +379,7 @@ python build_query_kb.py
 
 ## 单项目查询页
 
-`查询.html` 双击即开，只查本项目（数据在 `查询数据/models.js`，离线可用，8790 行）。数据更新后重跑 `python build_query_kb.py` 即可，不再依赖外部仓库脚本。
+`查询.html` 双击即开，只查本项目（数据在 `查询数据/models.js`，离线可用，10895 行 / 34 个有数据品牌）。数据更新后重跑 `python build_query_kb.py` 即可，不再依赖外部仓库脚本；重建后还需把 `查询数据/models.js` 同步到 `知识库/query/data/models.js`，保持门户查询区与本库一致。
 
 <!-- QUERY-KB-SINGLE -->
 

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>电动工具知识考试网</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">ET</div>
+        <div>
+          <h1>电动工具知识考试网</h1>
+          <p>安规 / EMC / 可靠性 · 分级随机抽卷</p>
+        </div>
+      </div>
+      <div class="header-note">基于已核销知识点库随机组卷</div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="setup" class="panel setup-panel">
+      <div class="panel-head">
+        <div>
+          <h2>开始考试</h2>
+          <p>选择科目和级别，每次点击都会重新随机抽取试卷。</p>
+        </div>
+        <div class="paper-badge">45 题 · 100 分</div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>考试科目</span>
+          <select id="subjectSelect"></select>
+        </label>
+        <label class="field">
+          <span>考试级别</span>
+          <select id="levelSelect"></select>
+        </label>
+      </div>
+
+      <div id="poolInfo" class="pool-info"></div>
+
+      <div class="rule-grid">
+        <div class="rule-item">
+          <b>30</b>
+          <span>单选题 × 2 分</span>
+        </div>
+        <div class="rule-item">
+          <b>10</b>
+          <span>多选题 × 2 分</span>
+        </div>
+        <div class="rule-item">
+          <b>5</b>
+          <span>简答题 × 4 分</span>
+        </div>
+        <div class="rule-item total">
+          <b>100</b>
+          <span>满分</span>
+        </div>
+      </div>
+
+      <div class="notice">
+        <p><b>评分规则：</b>单选题选对得 2 分；多选题全对得 2 分，漏选或错选不得分；简答题每题 4 分，按参考答案关键词覆盖率自动判 4 分、2 分或 0 分。</p>
+        <p><b>题库边界：</b>仅使用知识点库中 <code>verify=ok</code> 的已核销知识点；<code>pending</code> 知识点不进入唯一答案题。</p>
+      </div>
+
+      <div class="actions">
+        <button id="startBtn" class="btn btn-primary" type="button">开始考试</button>
+      </div>
+    </section>
+
+    <section id="exam" class="hidden">
+      <div class="exam-toolbar">
+        <div class="exam-meta">
+          <span id="examTitle" class="exam-title"></span>
+          <span>已作答 <b id="answeredCount">0</b>/45</span>
+          <span>用时 <b id="timer">00:00</b></span>
+        </div>
+        <button id="submitBtn" class="btn btn-danger btn-sm" type="button">交卷并评分</button>
+      </div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div id="questionList" class="question-list"></div>
+      <div class="bottom-actions">
+        <button id="submitBtnBottom" class="btn btn-danger" type="button">交卷并评分</button>
+      </div>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="score-card">
+        <div class="score-main">
+          <p>本次得分</p>
+          <div><span id="scoreValue">0</span><small>/100</small></div>
+          <strong id="scorePercent">0%</strong>
+        </div>
+        <div id="scoreBreakdown" class="score-breakdown"></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="reviewAllBtn" class="btn btn-secondary btn-sm active" type="button">查看全部解析</button>
+        <button id="wrongOnlyBtn" class="btn btn-secondary btn-sm" type="button">只看错题</button>
+        <button id="againBtn" class="btn btn-primary btn-sm" type="button">再考一次</button>
+        <button id="backBtn" class="btn btn-ghost btn-sm" type="button">返回设置</button>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="exam-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,622 +1,585 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>电动工具竞品型号库 · 数据查询</title>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电动工具品牌图谱 · 首页</title>
 <style>
-:root{
-  --ink:#132029; --ink2:#4a5c68; --line:#d7dfe4; --bg:#f4f6f8; --card:#fff;
-  --primary:#1f4e5f; --primary-d:#143643; --gold:#a8712a; --gold-l:#f3e4cf;
-  --ok:#1c6b3f; --bad:#a32020; --warn:#8a5a12;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);
-  font:16px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",Roboto,sans-serif;
-  -webkit-text-size-adjust:100%}
-a{color:var(--primary);text-decoration:none}
-a:active,a:hover{color:var(--gold)}
-
-.topbar{background:var(--primary);color:#fff;padding:10px 14px;
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.topbar a{color:#cfe3ea;font-size:14px}
-.topbar b{font-size:17px;letter-spacing:.5px}
-
-.searchwrap{position:sticky;top:0;z-index:20;background:var(--primary-d);padding:10px 14px 12px;
-  box-shadow:0 2px 8px rgba(0,0,0,.22)}
-.sbox{display:flex;gap:8px}
-.sbox input{flex:1;min-width:0;font-size:18px;padding:13px 14px;border:2px solid #fff;
-  border-radius:10px;background:#fff;color:var(--ink);outline:none}
-.sbox input::placeholder{color:#7c8b95}
-.sbox button{border:0;border-radius:10px;background:var(--gold);color:#fff;font-size:16px;
-  padding:0 18px;cursor:pointer}
-.sbox button:active{background:#8d5d1f}
-.tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.tab{border:1px solid rgba(255,255,255,.5);color:#e7f0f4;background:transparent;
-  border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer}
-.tab[aria-selected="true"]{background:#fff;color:var(--primary-d);border-color:#fff;font-weight:600}
-.hint{color:#cfe3ea;font-size:13px;margin-top:8px}
-.hint b{color:#fff}
-
-.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0}
-.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;
-  font-size:13px;color:var(--ink2);cursor:pointer}
-.chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
-.chip small{color:var(--gold);font-weight:700;margin-left:3px}
-.chip.on small{color:#ffd9a0}
-
-main{padding:12px 14px 40px;max-width:1180px;margin:0 auto}
-.group{background:var(--card);border:1px solid var(--line);border-radius:12px;
-  margin-bottom:14px;overflow:hidden}
-.ghead{display:flex;align-items:baseline;gap:10px;padding:10px 14px;
-  background:#eef3f6;border-bottom:1px solid var(--line);cursor:pointer}
-.ghead h2{margin:0;font-size:16px;color:var(--primary-d)}
-.ghead .cnt{font-size:13px;color:var(--gold);font-weight:700}
-.ghead .more{margin-left:auto;font-size:13px;color:var(--ink2)}
-
-.row{padding:11px 14px;border-bottom:1px solid #eaf0f3;cursor:pointer}
-.row:last-child{border-bottom:0}
-.row:hover{background:#f8fbfc}
-.row .l1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.row .key{font-weight:700;font-size:16px;color:var(--primary-d);word-break:break-all}
-.row .title{flex:1;min-width:180px;color:var(--ink);word-break:break-word}
-.row .l2{margin-top:3px;font-size:13px;color:var(--ink2);display:flex;gap:6px 14px;flex-wrap:wrap}
-.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;
-  background:#e7eef2;color:var(--primary-d);border:1px solid #cfdde4;white-space:nowrap}
-.badge.cn{background:var(--gold-l);border-color:#e0c9a4;color:#6f4a12}
-.badge.fg{background:#e5eef7;border-color:#c3d7ea;color:#1c4a76}
-.badge.ok{background:#e3f2e8;border-color:#bcdcc8;color:var(--ok)}
-.badge.bad{background:#fbe9e9;border-color:#eec7c7;color:var(--bad)}
-.badge.warn{background:#fbf2e0;border-color:#ecdcb8;color:var(--warn)}
-.detail{background:#f7fafb;border-top:1px dashed var(--line);padding:10px 14px;font-size:14px}
-.detail dl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;margin:0 0 8px}
-.detail dt{color:var(--ink2);font-size:13px}
-.detail dd{margin:0;word-break:break-word}
-.detail pre{white-space:pre-wrap;margin:0;font:13px/1.55 ui-monospace,Consolas,monospace;
-  background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-height:280px;overflow:auto}
-.detail img{max-width:180px;max-height:180px;background:#fff;border:1px solid var(--line);
-  border-radius:8px;padding:4px;float:right;margin:0 0 8px 12px}
-.spec{color:var(--gold);font-weight:700}
-.xbox{clear:both;margin:9px 0 0;padding:9px 11px;border-radius:8px;font-size:13.5px;line-height:1.6;
-  background:#eaf4f7;border:1px solid #a9cdd8;color:#143643}
-.xbox b{font-size:15px}
-.xbox.mute{background:#f4f6f8;border-color:var(--line);color:var(--ink2)}
-.xgo{margin-left:7px;background:var(--primary);color:#fff;border:0;border-radius:6px;
-  padding:5px 12px;font-size:13px;cursor:pointer}
-.xgo:active{background:var(--primary-d)}
-.xbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0;padding:9px 14px;
-  background:#eaf4f7;border-bottom:1px solid #a9cdd8;color:#143643;font-size:13px}
-.xbar button{background:#fff;color:var(--primary-d);border:1px solid var(--primary);
-  border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer}
-mark{background:#ffe9a8;color:#5a3f00;padding:0 1px;border-radius:2px}
-.pager{padding:12px;text-align:center}
-.pager button{background:var(--primary);color:#fff;border:0;border-radius:8px;
-  padding:9px 20px;font-size:15px;cursor:pointer}
-.empty{padding:26px 14px;text-align:center;color:var(--ink2)}
-.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
-.foot{padding:16px 14px 40px;color:var(--ink2);font-size:13px;text-align:center}
-.blist{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-.todo{font-size:12.5px;color:#8a5a12;background:#fbf2e0;border:1px dashed #e6cfa0;
-  border-radius:8px;padding:5px 10px}
-.foot code{background:#e7eef2;padding:1px 6px;border-radius:4px;color:var(--primary-d)}
-
-@media (max-width:640px){
-  .sbox input{font-size:17px}
-  .row .title{min-width:0;flex-basis:100%;order:5}
-  .detail dl{grid-template-columns:84px 1fr}
-  .detail img{float:none;margin:0 0 10px}
-}
-</style>
-<link rel="stylesheet" href="../assets/css/app-mobile.css?v=20261124">
-</head>
-<body data-kb-base="../" data-kb-page="models">
-<div class="topbar">
-  <b>电动工具竞品型号库 · 数据查询</b>
-
+:root{--ink:#132029;--ink2:#4a5c68;--line:#d7dfe4;--bg:#f4f6f8;--card:#fff;--primary:#1f4e5f;--primary-d:#143643;--gold:#a8712a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+a{color:#cfe3ea;text-decoration:none}a:hover{color:#fff}
+.nav{background:var(--primary-d);padding:11px 16px;display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap}
+.nav b{color:#fff;font-size:16px;margin-right:4px}.nav a{font-size:14px}.nav a.on{color:#fff;font-weight:700}
+.hero{background:linear-gradient(180deg,#1f4e5f,#143643);color:#fff;padding:32px 16px 26px}
+.hero-in{max-width:1180px;margin:0 auto}
+.hero h1{margin:0 0 18px;font-size:46px;line-height:1.15;letter-spacing:3px;font-weight:800;text-align:center}
+.banner{display:block;width:100%;height:300px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border:1px solid rgba(255,255,255,.28);border-radius:12px;overflow:hidden}
+.stats div{padding:12px 8px;text-align:center;border-right:1px solid rgba(255,255,255,.18)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:26px;color:#fff;line-height:1.2}.stats span{font-size:12.5px;color:#cfe3ea}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 50px}
+h2{font-size:22px;color:var(--primary-d);margin:0 0 14px;border-left:5px solid var(--gold);padding-left:11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(19,32,41,.06);display:flex;flex-direction:column}
+.note-photo{height:175px;background:#f2f6f8;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.note-photo img{display:block;width:calc(100% - 24px);height:151px;object-fit:contain;padding:0;image-rendering:auto}
+.note-photo img.fill{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;padding:0}
+.ph{display:inline-flex;width:130px;height:84px;align-items:center;justify-content:center;border:1px dashed #b9c9d2;border-radius:8px;color:#7c8b95;font-weight:700}
+.note-tag{padding:12px 14px;background:#eef3f6;border-bottom:1px solid var(--line);text-align:center}
+.note-tag b{display:block;font-size:22px;color:var(--primary-d);line-height:1.25;word-break:break-word}
+.note-tag b.long{font-size:17px}
+.note-tag span{font-size:12px;color:var(--gold);font-weight:700}
+.note-info{padding:12px 16px 16px;text-align:center;flex:1}
+.note-info h3{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.brands{margin:0 0 9px;font-size:12px;color:var(--ink2);line-height:1.9;word-break:break-word}
+.brands i{font-style:normal;color:var(--primary);font-weight:700;margin-right:6px}
+.chip{display:inline-block;padding:1px 8px;margin:2px 3px;border:1px solid var(--line);border-radius:999px;background:#f7fafb;font-size:11.5px;color:var(--ink2)}
+.chip.more{border-style:dashed;color:#8a5a12}
+.rest-h{margin:24px 0 10px;font-size:15px;color:var(--primary-d)}
+.rest-list{padding:0 2px 6px;text-align:center}
+.meta{margin:0 0 8px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.intro{margin:0;font-size:13px;color:var(--ink2);line-height:1.7;text-align:left}
+.basis{margin:8px 0 0;font-size:11.5px;color:#8a5a12;line-height:1.5;text-align:left}
+.lib{margin:9px 0 0;font-size:12.5px;color:#2f7d4f;font-weight:700}
+.kvgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 10px;margin:10px 0 4px;text-align:left}
+.kv{background:#f6f9fa;border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:0}
+.kv .k{display:block;font-size:11px;color:var(--gold);font-weight:700;line-height:1.3}
+.kv .v{display:block;font-size:12.5px;color:var(--ink);line-height:1.45;word-break:break-word}
+.btot{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.bchip{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px;cursor:pointer;transition:.15s;text-align:left;min-width:0}
+.bchip:hover{border-color:var(--primary);box-shadow:0 2px 8px rgba(19,32,41,.1)}
+.bchip img{width:26px;height:26px;object-fit:contain;flex:none;background:#f2f6f8;border-radius:5px}
+.bchip .bn{font-size:12.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bgrp{grid-column:1/-1;margin:14px 0 4px;font-size:13px;color:var(--primary-d);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:4px}
+.modal{position:fixed;inset:0;background:rgba(10,22,30,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:20px 22px;box-shadow:0 16px 48px rgba(0,0,0,.28)}
+.mbox h3{margin:0 0 4px;font-size:21px;color:var(--primary-d)}
+.mbox .mgrp{font-size:12.5px;color:var(--gold);font-weight:700;margin-bottom:12px}
+.mbox .mimg{width:100%;max-height:160px;object-fit:contain;background:#f2f6f8;border-radius:8px;margin-bottom:12px}
+.mclose{float:right;cursor:pointer;border:0;background:none;font-size:24px;color:var(--ink2);line-height:1}
+.mrow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eef2f4;font-size:13px}
+.mrow span:first-child{color:var(--ink2);flex:none}.mrow span:last-child{text-align:right;word-break:break-word}
+.mrow a{color:var(--primary);text-decoration:underline}.mrow a:hover{color:#000}
+.mpara{margin:0 0 12px}.mpara b{display:block;font-size:12px;color:var(--gold);font-weight:700;margin-bottom:3px}
+.mpara p{margin:0;font-size:13px;color:var(--ink);line-height:1.75;text-align:left}
+.mnote{margin-top:10px;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.foot{padding:18px 16px 36px;text-align:center;color:var(--ink2);font-size:13px}
+@media(max-width:640px){.hero h1{font-size:32px}.banner{height:200px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.kvgrid{grid-template-columns:1fr}}
+</style></head><body>
+<nav class="nav"><a href="../index.html">← 知识库首页</a><b>电动工具竞品型号库</b><a class="on" href="index.html">首页</a><a href="query.html">查询数据</a><a href="data/models.js">型号数据</a><a href="README.md">库说明</a></nav>
+<header class="hero"><div class="hero-in">
+<h1>电动工具品牌图谱</h1>
+<img class="banner" src="images/src/brands/_品牌拼接横幅.jpg" alt="多品牌横幅">
+<div class="stats"><div><b>35</b><span>集团 / 家族</span></div><div><b>221</b><span>图谱品牌</span></div><div><b>10895</b><span>型号记录</span></div><div><b>35</b><span>已入库品牌</span></div></div>
+</div></header><main>
+<h2>一、集团 / 家族与商标</h2><div class="grid">
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/TTI 创科实业 Techtronic Industries.png" alt="TTI 创科实业 Techtronic Industries"></div>
+  <div class="note-tag"><b class="long">TTI 创科实业 Techtronic Industries</b><span>跨国集团(港资)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">Milwaukee</span><span class="chip">RYOBI</span><span class="chip">AEG</span><span class="chip">Empire</span><span class="chip">Homelite</span><span class="chip">Oreck</span><span class="chip">Vax</span><span class="chip">Hoover</span><span class="chip">Dirt</span><span class="chip">Devil</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国香港</span></div><div class="kv"><span class="k">营收</span><span class="v">153 亿美元（净利 12 亿美元）</span></div><div class="kv"><span class="k">规模</span><span class="v">约 48,318 人；中国/越南/美国/墨西哥/欧洲设厂</span></div><div class="kv"><span class="k">份额</span><span class="v">全球 21.1%（第1，GMI）</span></div><div class="kv"><span class="k">产品</span><span class="v">无线电动工具、户外动力设备、地板护理</span></div></div></p><p class="intro">1985 年成立，港股 0669；Milwaukee/RYOBI 双核心，电池平台生态锁定专业用户</p><p class="lib">已入库品牌：RYOBI、AEG、美沃奇(Milwaukee)</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Stanley Black &amp; Decker 史丹利百得.png" alt="Stanley Black &amp; Decker 史丹利百得"></div>
+  <div class="note-tag"><b class="long">Stanley Black &amp; Decker 史丹利百得</b><span>跨国集团(美)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">DEWALT</span><span class="chip">STANLEY</span><span class="chip">CRAFTSMAN</span><span class="chip">BLACK+DECKER</span><span class="chip">IRWIN</span><span class="chip">PROTO</span><span class="chip">LENOX</span><span class="chip">LISTA</span><span class="chip">PORTER-CABLE</span><span class="chip">MAC</span><span class="chip more">等 17 个</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">美国·康涅狄格州新不列颠</span></div><div class="kv"><span class="k">营收</span><span class="v">151.3 亿美元（净利 4.0 亿美元）</span></div><div class="kv"><span class="k">规模</span><span class="v">43,500 人；美国500强第283</span></div><div class="kv"><span class="k">份额</span><span class="v">全球 14.0%（第2，GMI）</span></div><div class="kv"><span class="k">产品</span><span class="v">电动/手动工具、工程紧固、安防</span></div></div></p><p class="intro">全球最大工具公司之一，旗下 DEWALT/STANLEY/CRAFTSMAN 等旗舰品牌</p><p class="lib">已入库品牌：史丹利、得伟</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Hilti 喜利得集团.png" alt="Hilti 喜利得集团"></div>
+  <div class="note-tag"><b class="">Hilti 喜利得集团</b><span>跨国集团(列支敦士登)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">HILTI</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">列支敦士登·沙恩</span></div><div class="kv"><span class="k">营收</span><span class="v">62.97 亿瑞士法郎</span></div><div class="kv"><span class="k">规模</span><span class="v">34,420 人；120+ 国家直销网络</span></div><div class="kv"><span class="k">份额</span><span class="v">全球 12.7%（第3，GMI）</span></div><div class="kv"><span class="k">产品</span><span class="v">专业建筑工具、紧固系统、防火封堵、软件服务</span></div></div></p><p class="intro">1941 年家族企业，直销+现场工程师模式，研发占营收 6%+，Nuron 22V 平台</p><p class="lib">已入库品牌：喜利得</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Robert Bosch 博世集团.svg" alt="Robert Bosch 博世集团"></div>
+  <div class="note-tag"><b class="long">Robert Bosch 博世集团</b><span>跨国集团(德)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">BOSCH</span><span class="chip">DREMEL</span><span class="chip">FREUD</span><span class="chip">DIABLO</span><span class="chip">ROTATAPE</span><span class="chip">CMT</span><span class="chip">TIF</span><span class="chip">TELEX</span><span class="chip">VOLCANO</span><span class="chip">WORCESTER</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">德国·斯图加特</span></div><div class="kv"><span class="k">营收</span><span class="v">集团 910 亿欧元；电动工具事业部约 50 亿欧元</span></div><div class="kv"><span class="k">规模</span><span class="v">集团 412,800 人；工具事业部 17,300 人</span></div><div class="kv"><span class="k">份额</span><span class="v">中国销售额 19.0%（第1，约255.6亿元）；全球CR5</span></div><div class="kv"><span class="k">产品</span><span class="v">电动工具、园林工具、附件、测量技术</span></div></div></p><p class="intro">全球最大工业集团之一，在华研发 12.8 亿元，优势在 800 元以上专业级</p><p class="lib">已入库品牌：博世</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Makita 牧田.png" alt="Makita 牧田"></div>
+  <div class="note-tag"><b class="">Makita 牧田</b><span>跨国集团(日)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">MAKITA</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">日本·安城市</span></div><div class="kv"><span class="k">营收</span><span class="v">7,531 亿日元（约47亿美元，净利793亿日元）</span></div><div class="kv"><span class="k">规模</span><span class="v">约 17,000 人；10 座工厂</span></div><div class="kv"><span class="k">份额</span><span class="v">全球 9.9%；中国 11.7%（第2）</span></div><div class="kv"><span class="k">产品</span><span class="v">专业电动工具、气动工具、园林/家电</span></div></div></p><p class="intro">1915 年创立，百年电机技术，专业工匠与统一充电生态忠诚度高</p><p class="lib">已入库品牌：牧田</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Panasonic 松下.png" alt="Panasonic 松下"></div>
+  <div class="note-tag"><b class="">Panasonic 松下</b><span>跨国集团(日)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">Panasonic</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">日本·大阪</span></div><div class="kv"><span class="k">营收</span><span class="v">集团约 8,000 亿元人民币量级【估】</span></div><div class="kv"><span class="k">规模</span><span class="v">大型跨国集团</span></div><div class="kv"><span class="k">产品</span><span class="v">电动工具、家电、电子</span></div></div></p><p class="intro">图中与 Makita 并列于同一分支，实际为独立公司；型号库未采集</p><p class="basis">估算依据：Panasonic Holdings 集团级，工具业务占比极小</p><p class="lib">已入库品牌：（无）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Emerson 艾默生电气.webp" alt="Emerson 艾默生电气"></div>
+  <div class="note-tag"><b class="long">Emerson 艾默生电气</b><span>跨国集团(美)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">RIDGID</span><span class="chip">KlauKe</span><span class="chip">GREENLEE</span><span class="chip">ProTeam</span><span class="chip">Workshop</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">美国·密苏里州圣路易斯</span></div><div class="kv"><span class="k">营收</span><span class="v">180 亿美元</span></div><div class="kv"><span class="k">规模</span><span class="v">全球自动化龙头；NYSE:EMR</span></div><div class="kv"><span class="k">份额</span><span class="v">工具非主业</span></div><div class="kv"><span class="k">产品</span><span class="v">工业自动化、过程控制、测试测量、专业工具</span></div></div></p><p class="intro">1890 年成立，主业工业自动化，RIDGID/KlauKe/GREENLEE 属旗下品牌组合</p><p class="lib">已入库品牌：（无独立型号库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/ITW 伊利诺伊工具.svg" alt="ITW 伊利诺伊工具"></div>
+  <div class="note-tag"><b class="">ITW 伊利诺伊工具</b><span>跨国集团(美)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">HOBART</span><span class="chip">MILLER</span><span class="chip">BERNARD</span><span class="chip">GRK</span><span class="chip">PASLODE</span><span class="chip">SPIT</span><span class="chip">DUO-FAST</span><span class="chip">NKT</span><span class="chip">TAPCON</span><span class="chip">HUSQVARNA</span><span class="chip more">等 13 个</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">美国·伊利诺伊州格伦维尤</span></div><div class="kv"><span class="k">营收</span><span class="v">160 亿美元</span></div><div class="kv"><span class="k">规模</span><span class="v">7 大分部、80+ 部门；财富300强</span></div><div class="kv"><span class="k">份额</span><span class="v">工具非主业</span></div><div class="kv"><span class="k">产品</span><span class="v">焊接、建筑产品、测试测量、紧固件</span></div></div></p><p class="intro">多元工业集团，Miller/Hobart/Paslode/SPIT 属其焊接与建筑分部</p><p class="lib">已入库品牌：（无独立型号库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Atlas Copco 阿特拉斯·科普柯.png" alt="Atlas Copco 阿特拉斯·科普柯"></div>
+  <div class="note-tag"><b class="long">Atlas Copco 阿特拉斯·科普柯</b><span>跨国集团(瑞典)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">ABAC</span><span class="chip">FUJI</span><span class="chip">APT</span><span class="chip">Chicago</span><span class="chip">Pneumatic</span><span class="chip">Desoutter</span><span class="chip">Atlas</span><span class="chip">Copco</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">瑞典·斯德哥尔摩</span></div><div class="kv"><span class="k">营收</span><span class="v">约 1,680 亿瑞典克朗（约150亿欧元）</span></div><div class="kv"><span class="k">规模</span><span class="v">56,000 人；大中华区 50+ 公司/8,900 人</span></div><div class="kv"><span class="k">份额</span><span class="v">工业级气动/电动工具</span></div><div class="kv"><span class="k">产品</span><span class="v">压缩机、真空、装配系统、电动工具、照明灯车</span></div></div></p><p class="intro">1873 年创立，四大业务领域；Chicago Pneumatic/Desoutter/ABAC 为其品牌</p><p class="lib">已入库品牌：（无独立型号库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Apex Tool Group.png" alt="Apex Tool Group"></div>
+  <div class="note-tag"><b class="long">Apex Tool Group</b><span>跨国集团(美)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">Xcelite</span><span class="chip">Weller</span><span class="chip">SATA</span><span class="chip">Doto</span><span class="chip">Cleco</span><span class="chip">Crescent</span><span class="chip">Wiss</span><span class="chip">Lufkin</span><span class="chip">Jacobs</span><span class="chip">Campbell</span><span class="chip more">等 14 个</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">美国·马里兰州斯帕克斯</span></div><div class="kv"><span class="k">营收</span><span class="v">约 13 亿美元</span></div><div class="kv"><span class="k">规模</span><span class="v">8,000+ 人；20+ 工厂</span></div><div class="kv"><span class="k">份额</span><span class="v">专业手工具/汽修</span></div><div class="kv"><span class="k">产品</span><span class="v">专业手/电动工具、气动装配、焊接</span></div></div></p><p class="intro">2010 年成立，私募控股；SATA 在亚洲汽修领域占主导</p><p class="lib">已入库品牌：（SATA 仅在手工具图库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Ingersoll Rand 英格索兰.svg" alt="Ingersoll Rand 英格索兰"></div>
+  <div class="note-tag"><b class="long">Ingersoll Rand 英格索兰</b><span>跨国集团(美)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">INGERSOLL</span><span class="chip">RAND</span><span class="chip">CHAMPION</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">美国·北卡罗来纳州</span></div><div class="kv"><span class="k">营收</span><span class="v">76.5 亿美元</span></div><div class="kv"><span class="k">规模</span><span class="v">工业技术与服务占 79%</span></div><div class="kv"><span class="k">份额</span><span class="v">工业压缩机龙头</span></div><div class="kv"><span class="k">产品</span><span class="v">压缩机、鼓风机、真空、流体管理</span></div></div></p><p class="intro">由 Gardner Denver 与 IR 工业部门合并，服务工业/医疗/能源</p><p class="lib">已入库品牌：（无独立型号库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/KKR _ HiKOKI 高壹工机.png" alt="KKR / HiKOKI 高壹工机"></div>
+  <div class="note-tag"><b class="long">KKR / HiKOKI 高壹工机</b><span>跨国集团(日/美资本)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">metabo</span><span class="chip">HiKOKI</span><span class="chip">ECHO</span><span class="chip">Shindaiwa</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">日本·东京（KKR 控股）</span></div><div class="kv"><span class="k">营收</span><span class="v">约 15–20 亿美元【估】</span></div><div class="kv"><span class="k">规模</span><span class="v">原日立工机，KKR 收购</span></div><div class="kv"><span class="k">份额</span><span class="v">metabo 母公司</span></div><div class="kv"><span class="k">产品</span><span class="v">专业电动工具、园林工具</span></div></div></p><p class="intro">HiKOKI 原日立工机；metabo 为其旗下，图中 KKR 块含 metabo/HiKOKI/ECHO/Shindaiwa</p><p class="basis">估算依据：原日立工机；全球专业工具前八，对标牧田 47 亿美元取约 1/3</p><p class="lib">已入库品牌：麦太保、高壹工机</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Yamabiko 山彦（ECHO_Shindaiwa）.png" alt="Yamabiko 山彦（ECHO/Shindaiwa）"></div>
+  <div class="note-tag"><b class="long">Yamabiko 山彦（ECHO/Shindaiwa）</b><span>跨国集团(日)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">ECHO</span><span class="chip">Shindaiwa</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">日本</span></div><div class="kv"><span class="k">营收</span><span class="v">约 8–12 亿美元【估】</span></div><div class="kv"><span class="k">规模</span><span class="v">园林/林业机械集团</span></div><div class="kv"><span class="k">产品</span><span class="v">割草机、吹风机、链锯</span></div></div></p><p class="intro">图中与 HiKOKI/metabo 同块；ECHO 在型号库完全缺失</p><p class="basis">估算依据：园林/林业机械专业厂，对标 Husqvarna 458 亿克朗取约 1/5</p><p class="lib">已入库品牌：（无）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Chervon 泉峰控股.png" alt="Chervon 泉峰控股"></div>
+  <div class="note-tag"><b class="">Chervon 泉峰控股</b><span>国内龙头/港股</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">EGO</span><span class="chip">FLEX</span><span class="chip">SKIL</span><span class="chip">DEVON</span><span class="chip">大有</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国·南京（港股 2285）</span></div><div class="kv"><span class="k">营收</span><span class="v">16.28 亿美元（净利 0.98 亿美元）</span></div><div class="kv"><span class="k">规模</span><span class="v">户外动力设备占 66.6%、电动工具 33%</span></div><div class="kv"><span class="k">份额</span><span class="v">EGO 北美 OPE 领先</span></div><div class="kv"><span class="k">产品</span><span class="v">户外动力设备、专业电动工具</span></div></div></p><p class="intro">2025 营收 -8.2%（关税影响），旗舰 EGO 终端销售双位数增长</p><p class="lib">已入库品牌：大有、福莱克斯、EGO、SKIL</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Kyocera 京瓷.png" alt="Kyocera 京瓷"></div>
+  <div class="note-tag"><b class="">Kyocera 京瓷</b><span>跨国集团(日)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">EXPANDET</span><span class="chip">InterDiamant</span><span class="chip">MURO</span><span class="chip">SENCO</span><span class="chip">TyTecker</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">日本·京都</span></div><div class="kv"><span class="k">营收</span><span class="v">2.0145 万亿日元（FY2025/3）</span></div><div class="kv"><span class="k">规模</span><span class="v">大型多元制造集团</span></div><div class="kv"><span class="k">份额</span><span class="v">工具非主业</span></div><div class="kv"><span class="k">产品</span><span class="v">精密陶瓷、电子、工具（SENCO 等）</span></div></div></p><p class="intro">集团多元，工具占比小；图中 SENCO/EXPANDET/InterDiamant/MURO/TyTecker 归其下</p><p class="lib">已入库品牌：（无独立型号库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Vontier _ Fortive.png" alt="Vontier / Fortive"></div>
+  <div class="note-tag"><b class="long">Vontier / Fortive</b><span>跨国集团(美)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">MATCO</span><span class="chip">TOOLS</span><span class="chip">GILBARCO</span><span class="chip">VEEDER-ROOT</span><span class="chip">TEKTRONIX</span><span class="chip">FLUKE</span><span class="chip">INDUSTRIAL</span><span class="chip">SCIENTIFIC</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">美国</span></div><div class="kv"><span class="k">营收</span><span class="v">Vontier 30.76 亿美元</span></div><div class="kv"><span class="k">规模</span><span class="v">Vontier 三大分部</span></div><div class="kv"><span class="k">份额</span><span class="v">车辆维修设备</span></div><div class="kv"><span class="k">产品</span><span class="v">加油设备、车辆检测维修、测试测量</span></div></div></p><p class="intro">2020 年从 Fortive 分拆；图中 Fluke/Tektronix 实属 Fortive（待核）</p><p class="lib">已入库品牌：（无独立型号库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/TTS _ Festool 费斯托集团.svg" alt="TTS / Festool 费斯托集团"></div>
+  <div class="note-tag"><b class="long">TTS / Festool 费斯托集团</b><span>跨国集团(德)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">FESTOOL</span><span class="chip">TANOS</span><span class="chip">SHAPER</span><span class="chip">exoIQ</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">德国·温登</span></div><div class="kv"><span class="k">营收</span><span class="v">约 8.7 亿美元；中国子公司 1.5 亿元</span></div><div class="kv"><span class="k">规模</span><span class="v">中国子公司约 68 人</span></div><div class="kv"><span class="k">份额</span><span class="v">高端专业木工工具</span></div><div class="kv"><span class="k">产品</span><span class="v">专业木工/表面处理工具、气动工具</span></div></div></p><p class="intro">精密木工领域高端定位，2025 年 Shaper 并入 Festool 产品线</p><p class="lib">已入库品牌：费斯托</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Snap-on 实耐宝.svg" alt="Snap-on 实耐宝"></div>
+  <div class="note-tag"><b class="">Snap-on 实耐宝</b><span>跨国集团(美)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">SNAP-ON</span><span class="chip">SIOUX</span><span class="chip">WILLIAMS</span><span class="chip">BAHCO</span><span class="chip">CARTEC</span><span class="chip">PRO-CUT</span><span class="chip">CAR-O-LINER</span><span class="chip">JOSAM</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">美国·威斯康星州</span></div><div class="kv"><span class="k">营收</span><span class="v">47.4 亿美元（营业利润 13.3 亿美元）</span></div><div class="kv"><span class="k">规模</span><span class="v">13,000 人；36 座工厂</span></div><div class="kv"><span class="k">份额</span><span class="v">专业汽修工具龙头</span></div><div class="kv"><span class="k">产品</span><span class="v">专业手动工具、汽修诊断、工业工具</span></div></div></p><p class="intro">1920 年成立，移动服务车+加盟经销模式，技师工具高端品牌</p><p class="lib">已入库品牌：（无独立型号库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Positec 宝时得.png" alt="Positec 宝时得"></div>
+  <div class="note-tag"><b class="">Positec 宝时得</b><span>国内龙头</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">WORX</span><span class="chip">KRESS</span><span class="chip">ROCKWELL</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国·苏州</span></div><div class="kv"><span class="k">营收</span><span class="v">约 30–50 亿元人民币【估】</span></div><div class="kv"><span class="k">规模</span><span class="v">中国主体约 2,107 人；近70国</span></div><div class="kv"><span class="k">份额</span><span class="v">割草机器人欧美领先</span></div><div class="kv"><span class="k">产品</span><span class="v">电动工具、智能割草机器人</span></div></div></p><p class="intro">1994 年创立，专利近 8,000 件；WORX/Kress/Rockwell 自有品牌</p><p class="basis">估算依据：全球员工约 4,000 人；对标泉峰 16 亿美元/约 4,000 人，割草机器人高端溢价，取保守区间</p><p class="lib">已入库品牌：威克士(WORX)</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/巨星科技 GreatStar.png" alt="巨星科技 GreatStar"></div>
+  <div class="note-tag"><b class="long">巨星科技 GreatStar</b><span>国内龙头/深市</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">ARROW</span><span class="chip">SK</span><span class="chip">SHOP-VAC</span><span class="chip">BeA</span><span class="chip">LISTA</span><span class="chip">DuraTech</span><span class="chip">Goldblatt</span><span class="chip">WORKPRO</span><span class="chip">OLEI</span><span class="chip">EverBrite</span><span class="chip more">等 15 个</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国·杭州（002444）</span></div><div class="kv"><span class="k">营收</span><span class="v">146.66 亿元（净利 25.1 亿元）</span></div><div class="kv"><span class="k">规模</span><span class="v">工具五金占 99.4%；美洲收入 65%</span></div><div class="kv"><span class="k">份额</span><span class="v">全球手工具龙头</span></div><div class="kv"><span class="k">产品</span><span class="v">手工具、电动工具、工业工具</span></div></div></p><p class="intro">旗下 ARROW/SK/WORKPRO 等在图中 GreatStar 块；电动工具 2025 增 22.55%</p><p class="lib">已入库品牌：（无独立型号库，仅手工具图库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/江苏东成电动工具.png" alt="江苏东成电动工具"></div>
+  <div class="note-tag"><b class="">江苏东成电动工具</b><span>国内龙头</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">东成</span><span class="chip">DongCheng</span><span class="chip">DCA</span><span class="chip">DCK</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国·启东</span></div><div class="kv"><span class="k">营收</span><span class="v">68.65 亿元（国内 54.86 亿、海外 13.79 亿）</span></div><div class="kv"><span class="k">规模</span><span class="v">5,800 人；整机 2,947 万台</span></div><div class="kv"><span class="k">份额</span><span class="v">中国销售额 9.0%（第3）；销量连续12年第1；锂电国内 12.44%</span></div><div class="kv"><span class="k">产品</span><span class="v">电动工具、手动工具、割草机器人</span></div></div></p><p class="intro">1995 年创立，国内龙头，覆盖 200-800 元中端，出口 80+ 国家</p><p class="lib">已入库品牌：东成、DCA、DCK、dongcheng</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/WernerCo 梯子集团.png" alt="WernerCo 梯子集团"></div>
+  <div class="note-tag"><b class="long">WernerCo 梯子集团</b><span>跨国集团(美)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">WERNER</span><span class="chip">Centaure</span><span class="chip">CLIMB</span><span class="chip">TECH</span><span class="chip">duarib</span><span class="chip">Hämmerlin</span><span class="chip">ZARGES</span><span class="chip">Weather</span><span class="chip">Guard</span><span class="chip">BAILEY</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">美国·宾州 Greenville</span></div><div class="kv"><span class="k">营收</span><span class="v">约 4.94 亿美元（估算）</span></div><div class="kv"><span class="k">规模</span><span class="v">约 1,405 人（估算）</span></div><div class="kv"><span class="k">份额</span><span class="v">梯子/登高设备龙头</span></div><div class="kv"><span class="k">产品</span><span class="v">梯子、脚手架、梯具附件</span></div></div></p><p class="intro">全球梯具龙头，图中 WERNER/Centaure/CLIMBTECH 等归其下</p><p class="basis">估算依据：新兴市场工具品牌，渠道覆盖广，未上市</p><p class="lib">已入库品牌：（无独立型号库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Lowe&#x27;s 劳氏（渠道自有品牌）.svg" alt="Lowe&#x27;s 劳氏（渠道自有品牌）"></div>
+  <div class="note-tag"><b class="long">Lowe&#x27;s 劳氏（渠道自有品牌）</b><span>渠道零售</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">KOBALT</span><span class="chip">BLUE</span><span class="chip">HAWK</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">美国·北卡罗来纳州穆尔斯维尔</span></div><div class="kv"><span class="k">营收</span><span class="v">863 亿美元（净利 66.5 亿美元）</span></div><div class="kv"><span class="k">规模</span><span class="v">221,500 人；1,759 家门店</span></div><div class="kv"><span class="k">份额</span><span class="v">北美第2大家装零售</span></div><div class="kv"><span class="k">产品</span><span class="v">建材零售、工具五金、园林</span></div></div></p><p class="intro">图中蓝标 LOWE&#x27;S → Kobalt、Blue Hawk（劳氏自有/独家品牌）</p><p class="lib">已入库品牌：（无独立型号库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/The Home Depot 家得宝（渠道自有品牌）.png" alt="The Home Depot 家得宝（渠道自有品牌）"></div>
+  <div class="note-tag"><b class="long">The Home Depot 家得宝（渠道自有品牌）</b><span>渠道零售</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">HUSKY</span><span class="chip">HDX</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">美国·佐治亚州亚特兰大</span></div><div class="kv"><span class="k">营收</span><span class="v">1,647 亿美元（+3.2%）</span></div><div class="kv"><span class="k">规模</span><span class="v">约 472,400 人；2,359 家门店</span></div><div class="kv"><span class="k">份额</span><span class="v">北美第1大家装零售</span></div><div class="kv"><span class="k">产品</span><span class="v">建材零售、工具五金、园林</span></div></div></p><p class="intro">图中橙标 HOME DEPOT → HUSKY、HDX（家得宝自有品牌）</p><p class="lib">已入库品牌：（无独立型号库）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/Husqvarna 富世华集团.png" alt="Husqvarna 富世华集团"></div>
+  <div class="note-tag"><b class="long">Husqvarna 富世华集团</b><span>跨国集团(瑞典)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">HUSQVARNA</span><span class="chip">GARDENA</span><span class="chip">KLIPPO</span><span class="chip">McCULLOCH</span><span class="chip">weed</span><span class="chip">eater</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">瑞典·斯德哥尔摩</span></div><div class="kv"><span class="k">营收</span><span class="v">458 亿瑞典克朗</span></div><div class="kv"><span class="k">规模</span><span class="v">全球园林机械龙头</span></div><div class="kv"><span class="k">份额</span><span class="v">园林机械全球领先</span></div><div class="kv"><span class="k">产品</span><span class="v">割草机、链锯、园林动力设备</span></div></div></p><p class="intro">图中 Husqvarna/GARDENA/KLIPPO/McCULLOCH 块；型号库列为待补公司</p><p class="lib">已入库品牌：（仅手工具图库 17KB，无型号）</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/宁波大叶园林设备.jpg" alt="宁波大叶园林设备"></div>
+  <div class="note-tag"><b class="">宁波大叶园林设备</b><span>国内龙头/创业板</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">DAYE</span><span class="chip">solo</span><span class="chip">AL-KO</span><span class="chip">Masport</span><span class="chip">MORRISON</span><span class="chip">MOWBOX</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国·宁波（300879）</span></div><div class="kv"><span class="k">营收</span><span class="v">37.52 亿元（净亏 0.45 亿）</span></div><div class="kv"><span class="k">规模</span><span class="v">研发费 1.36 亿元；专利 437 项</span></div><div class="kv"><span class="k">份额</span><span class="v">园林机械出口龙头</span></div><div class="kv"><span class="k">产品</span><span class="v">割草机、打草机、园林机械</span></div></div></p><p class="intro">2025 营收 +113%（完成 AL-KO 收购），整合期亏损</p><p class="lib">已入库品牌：大叶</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/锐奇股份 KEN.png" alt="锐奇股份 KEN"></div>
+  <div class="note-tag"><b class="">锐奇股份 KEN</b><span>国内/创业板</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">KEN</span><span class="chip">锐奇</span><span class="chip">VAF</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国·上海（300126）</span></div><div class="kv"><span class="k">营收</span><span class="v">4.91 亿元（净亏 0.46 亿）</span></div><div class="kv"><span class="k">规模</span><span class="v">电动工具占 96.9%；出口占 59%</span></div><div class="kv"><span class="k">份额</span><span class="v">专业电动工具</span></div><div class="kv"><span class="k">产品</span><span class="v">专业电动工具、配件</span></div></div></p><p class="intro">2025 营收 +12.2%，仍处亏损；图中 KEN/VAF 归其下</p><p class="lib">已入库品牌：锐奇</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/浙江中坚 TOPSUN.jpg" alt="浙江中坚 TOPSUN"></div>
+  <div class="note-tag"><b class="">浙江中坚 TOPSUN</b><span>国内/中小板</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">TOPSUN</span><span class="chip">中坚</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国·浙江（002779）</span></div><div class="kv"><span class="k">营收</span><span class="v">10.18 亿元（已核）</span></div><div class="kv"><span class="k">规模</span><span class="v">园林机械上市公司</span></div><div class="kv"><span class="k">份额</span><span class="v">园林机械</span></div><div class="kv"><span class="k">产品</span><span class="v">链锯、园林机械</span></div></div></p><p class="intro">图中未单列，型号库有数据</p><p class="lib">已入库品牌：中坚</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/得力工具 Deli Tools（得力集团旗下工具品牌）.png" alt="得力工具 Deli Tools（得力集团旗下工具品牌）"></div>
+  <div class="note-tag"><b class="long">得力工具 Deli Tools（得力集团旗下工具品牌）</b><span>国内工具品牌（非集团）</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">DELI</span><span class="chip">得力</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国·宁波</span></div><div class="kv"><span class="k">营收</span><span class="v">约 30–50 亿元【工具板块估】；集团 460.1 亿元（民企500强）</span></div><div class="kv"><span class="k">规模</span><span class="v">得力集团工具事业部；型号库 360 条</span></div><div class="kv"><span class="k">份额</span><span class="v">国内工具品牌</span></div><div class="kv"><span class="k">产品</span><span class="v">手工具、电动工具、文具</span></div></div></p><p class="intro">得力集团为文具/办公综合集团，此处仅统计其工具品牌板块，不计集团整体营收；工具官网 deli-tools.com</p><p class="basis">估算依据：2025 中国民营企业 500 强第 270 位，工具仅其中一个板块</p><p class="lib">已入库品牌：得力</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/浙江博大 BODA.png" alt="浙江博大 BODA"></div>
+  <div class="note-tag"><b class="">浙江博大 BODA</b><span>国内集团</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">BODA</span><span class="chip">博大</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国·浙江</span></div><div class="kv"><span class="k">营收</span><span class="v">约 5–10 亿元【估】</span></div><div class="kv"><span class="k">规模</span><span class="v">电动工具制造商</span></div><div class="kv"><span class="k">份额</span><span class="v">国内工具</span></div><div class="kv"><span class="k">产品</span><span class="v">电动工具、手动工具</span></div></div></p><p class="intro">图中独立品牌区 BODA 博大</p><p class="basis">估算依据：国内电动工具制造商，未上市</p><p class="lib">已入库品牌：博大</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/江苏大艺 DAYI.png" alt="江苏大艺 DAYI"></div>
+  <div class="note-tag"><b class="">江苏大艺 DAYI</b><span>国内集团</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">大艺</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国·江苏</span></div><div class="kv"><span class="k">营收</span><span class="v">约 10–20 亿元【估】</span></div><div class="kv"><span class="k">规模</span><span class="v">电动工具制造商</span></div><div class="kv"><span class="k">份额</span><span class="v">国内工具</span></div><div class="kv"><span class="k">产品</span><span class="v">专业电动工具</span></div></div></p><p class="intro">图中独立品牌区，型号库有 86 条</p><p class="basis">估算依据：锂电工具新锐，国内销量前列，未上市</p><p class="lib">已入库品牌：大艺</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/安海 EINHELL.png" alt="安海 EINHELL"></div>
+  <div class="note-tag"><b class="">安海 EINHELL</b><span>跨国集团(德)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">EINHELL</span><span class="chip">安海</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">德国</span></div><div class="kv"><span class="k">营收</span><span class="v">11.58 亿欧元（已核）</span></div><div class="kv"><span class="k">规模</span><span class="v">欧洲工具集团</span></div><div class="kv"><span class="k">份额</span><span class="v">欧洲 DIY 工具</span></div><div class="kv"><span class="k">产品</span><span class="v">电动工具、园林工具</span></div></div></p><p class="intro">图中独立品牌区 Einhell，型号库 733 条</p><p class="lib">已入库品牌：安海</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/泛音 FEIN.png" alt="泛音 FEIN"></div>
+  <div class="note-tag"><b class="">泛音 FEIN</b><span>跨国集团(德)</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">FEIN</span><span class="chip">泛音</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">德国</span></div><div class="kv"><span class="k">营收</span><span class="v">约 3–5 亿欧元【估】</span></div><div class="kv"><span class="k">规模</span><span class="v">专业工具制造商</span></div><div class="kv"><span class="k">份额</span><span class="v">专业工具</span></div><div class="kv"><span class="k">产品</span><span class="v">电动工具、振荡工具</span></div></div></p><p class="intro">图中独立品牌区 FEIN，型号库 176 条</p><p class="basis">估算依据：德国百年专业工具，员工约 2,000 人；对标 Einhell 11.6 亿欧元/约 5,000 人折算</p><p class="lib">已入库品牌：泛音</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/格力博 Greenworks.png" alt="格力博 Greenworks"></div>
+  <div class="note-tag"><b class="long">格力博 Greenworks</b><span>国内龙头/创业板</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">Greenworks</span><span class="chip">格力博</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国·常州（301260）</span></div><div class="kv"><span class="k">营收</span><span class="v">50.56 亿元（已核）</span></div><div class="kv"><span class="k">规模</span><span class="v">新能源园林机械龙头</span></div><div class="kv"><span class="k">份额</span><span class="v">新能源园林机械</span></div><div class="kv"><span class="k">产品</span><span class="v">割草机、打草机、园林工具</span></div></div></p><p class="intro">图中 greenworks 块；年报已在竞品信息目录</p><p class="lib">已入库品牌：格力博</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/groups/INGCO 集团.png" alt="INGCO 集团"></div>
+  <div class="note-tag"><b class="">INGCO 集团</b><span>国际新兴品牌</span></div>
+  <div class="note-info"><p class="brands"><i>旗下品牌</i><span class="chip">INGCO</span><span class="chip">YAT</span><span class="chip">BOJET</span><span class="chip">SENIX</span><span class="chip">CROWN</span><span class="chip">DWT</span><span class="chip">TOSAN</span><span class="chip">MYTOL</span><span class="chip">GFORCE</span><span class="chip">YARD</span><span class="chip more">等 12 个</span></p><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">总部</span><span class="v">中国/东南亚</span></div><div class="kv"><span class="k">营收</span><span class="v">约 5–10 亿美元【估】</span></div><div class="kv"><span class="k">规模</span><span class="v">新兴市场工具品牌</span></div><div class="kv"><span class="k">份额</span><span class="v">中低端电动工具</span></div><div class="kv"><span class="k">产品</span><span class="v">电动工具、手动工具</span></div></div></p><p class="intro">图中 3/3 板块 INGCO 系：YAT/BOJET/SENIX/CROWN/DWT/TOSAN/MYTOL/GFORCE/YARD FORCE</p><p class="basis">估算依据：新兴市场工具品牌，渠道覆盖广，未上市</p><p class="lib">已入库品牌：亚特(YAT)</p></div>
+</article>
+</div><h2>二、独立品牌区</h2><div class="grid">
+<article class="note">
+  <div class="note-photo"><img src="images/src/brands/logo.Hilti.png" alt="HILTI 喜利得"></div>
+  <div class="note-tag"><b class="">HILTI 喜利得</b></div>
+  <div class="note-info"><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">营收/规模</span><span class="v">62.97 亿瑞郎（已核）</span></div><div class="kv"><span class="k">简介</span><span class="v">2025 年报；全球份额 12.7%（第3）</span></div></div></p><p class="intro">2025 年报；全球份额 12.7%（第3）</p><p class="lib">已入库型号：107 条</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/brands/logo.FEIN.png" alt="FEIN 泛音"></div>
+  <div class="note-tag"><b class="">FEIN 泛音</b></div>
+  <div class="note-info"><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">营收/规模</span><span class="v">约 3–5 亿欧元【估】</span></div><div class="kv"><span class="k">简介</span><span class="v">德国百年专业工具，员工约 2,000 人，对标 Einhell 11.58 亿欧元/约 5,000 人折算</span></div></div></p><p class="intro">德国百年专业工具，员工约 2,000 人，对标 Einhell 11.58 亿欧元/约 5,000 人折算</p><p class="lib">已入库型号：176 条</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/brands/logo.Einhell.png" alt="EINHELL 安海"></div>
+  <div class="note-tag"><b class="">EINHELL 安海</b></div>
+  <div class="note-info"><p class="meta"><div class="kvgrid"><div class="kv"><span class="k">营收/规模</span><span class="v">11.58 亿欧元（已核）</span></div><div class="kv"><span class="k">简介</span><span class="v">Einhell Germany AG 2025 年报，EBIT 1.116 亿欧元</span></div></div></p><p class="intro">Einhell Germany AG 2025 年报，EBIT 1.116 亿欧元</p><p class="lib">已入库型号：733 条</p></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/brands/logo.Mafell.svg" alt="Mafell"></div>
+  <div class="note-tag"><b class="">Mafell</b></div>
+  <div class="note-info"></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/brands/logo.STABILA.png" alt="STABILA"></div>
+  <div class="note-tag"><b class="">STABILA</b></div>
+  <div class="note-info"></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/brands/logo.LEISTER.svg" alt="LEISTER"></div>
+  <div class="note-tag"><b class="">LEISTER</b></div>
+  <div class="note-info"></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/brands/logo.Amprobe.png" alt="PERFECT PRO"></div>
+  <div class="note-tag"><b class="">PERFECT PRO</b></div>
+  <div class="note-info"></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/brands/logo.Rexroth.svg" alt="Rexroth"></div>
+  <div class="note-tag"><b class="">Rexroth</b></div>
+  <div class="note-info"></div>
+</article>
+<article class="note">
+  <div class="note-photo"><img src="images/src/brands/logo.ROTHENBERGER.jpg" alt="ROTHENBERGER"></div>
+  <div class="note-tag"><b class="">ROTHENBERGER</b></div>
+  <div class="note-info"></div>
+</article>
 </div>
-
-<div class="searchwrap">
-  <div class="sbox">
-    <input id="q" type="search" autocomplete="off" spellcheck="false"
-           placeholder="输入型号 / 品牌 / 类别，直接出结果">
-    <button id="go" type="button">查询</button>
-  </div>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="hint" id="hint"></div>
+<h2>三、品牌总览（图谱 221 品牌，点击看简介）</h2><div class="btot">
+<div class="bgrp">独立品牌（未集团化） · 55</div>
+<div class="bchip" data-b="Mafell"><img src="images/src/brands/logo.Mafell.svg" alt="" loading="lazy"><span class="bn">Mafell</span></div>
+<div class="bchip" data-b="GESIPA"><span class="bn">GESIPA</span></div>
+<div class="bchip" data-b="virax"><span class="bn">virax</span></div>
+<div class="bchip" data-b="MONTIPOWER"><span class="bn">MONTIPOWER</span></div>
+<div class="bchip" data-b="Eibenstock"><span class="bn">Eibenstock</span></div>
+<div class="bchip" data-b="starmix"><span class="bn">starmix</span></div>
+<div class="bchip" data-b="Steinel"><span class="bn">Steinel</span></div>
+<div class="bchip" data-b="STABILA"><img src="images/src/brands/logo.STABILA.png" alt="" loading="lazy"><span class="bn">STABILA</span></div>
+<div class="bchip" data-b="Press Air"><span class="bn">Press Air</span></div>
+<div class="bchip" data-b="ROKAMAT"><span class="bn">ROKAMAT</span></div>
+<div class="bchip" data-b="holmatro"><span class="bn">holmatro</span></div>
+<div class="bchip" data-b="JOST"><span class="bn">JOST</span></div>
+<div class="bchip" data-b="edding"><span class="bn">edding</span></div>
+<div class="bchip" data-b="RICO"><span class="bn">RICO</span></div>
+<div class="bchip" data-b="SÜSEEKER"><span class="bn">SÜSEEKER</span></div>
+<div class="bchip" data-b="BIRCHMEIER"><span class="bn">BIRCHMEIER</span></div>
+<div class="bchip" data-b="ENERPAC"><span class="bn">ENERPAC</span></div>
+<div class="bchip" data-b="BECK"><span class="bn">BECK</span></div>
+<div class="bchip" data-b="FELDER"><span class="bn">FELDER</span></div>
+<div class="bchip" data-b="iMEX"><span class="bn">iMEX</span></div>
+<div class="bchip" data-b="COX"><span class="bn">COX</span></div>
+<div class="bchip" data-b="cleancraft"><span class="bn">cleancraft</span></div>
+<div class="bchip" data-b="LEDLENSER"><span class="bn">LEDLENSER</span></div>
+<div class="bchip" data-b="LEISTER"><img src="images/src/brands/logo.LEISTER.svg" alt="" loading="lazy"><span class="bn">LEISTER</span></div>
+<div class="bchip" data-b="AAI"><span class="bn">AAI</span></div>
+<div class="bchip" data-b="alcraft"><span class="bn">alcraft</span></div>
+<div class="bchip" data-b="ALMI"><span class="bn">ALMI</span></div>
+<div class="bchip" data-b="BEP"><span class="bn">BEP</span></div>
+<div class="bchip" data-b="fischer"><span class="bn">fischer</span></div>
+<div class="bchip" data-b="FÖRCH"><span class="bn">FÖRCH</span></div>
+<div class="bchip" data-b="HONSEL"><span class="bn">HONSEL</span></div>
+<div class="bchip" data-b="KÜMTERT"><span class="bn">KÜMTERT</span></div>
+<div class="bchip" data-b="LENA LIGHTING"><span class="bn">LENA LIGHTING</span></div>
+<div class="bchip" data-b="mato"><span class="bn">mato</span></div>
+<div class="bchip" data-b="MESTO"><span class="bn">MESTO</span></div>
+<div class="bchip" data-b="MK"><span class="bn">MK</span></div>
+<div class="bchip" data-b="ORGAPACK"><span class="bn">ORGAPACK</span></div>
+<div class="bchip" data-b="PERFECT PRO"><img src="images/src/brands/logo.Amprobe.png" alt="" loading="lazy"><span class="bn">PERFECT PRO</span></div>
+<div class="bchip" data-b="PLANUM"><span class="bn">PLANUM</span></div>
+<div class="bchip" data-b="Rexroth"><img src="images/src/brands/logo.Rexroth.svg" alt="" loading="lazy"><span class="bn">Rexroth</span></div>
+<div class="bchip" data-b="ROTHENBERGER"><img src="images/src/brands/logo.ROTHENBERGER.jpg" alt="" loading="lazy"><span class="bn">ROTHENBERGER</span></div>
+<div class="bchip" data-b="SIGNODE"><span class="bn">SIGNODE</span></div>
+<div class="bchip" data-b="SONLUX"><span class="bn">SONLUX</span></div>
+<div class="bchip" data-b="steinel"><span class="bn">steinel</span></div>
+<div class="bchip" data-b="shapex"><span class="bn">shapex</span></div>
+<div class="bchip" data-b="TITAN"><span class="bn">TITAN</span></div>
+<div class="bchip" data-b="TRANSMAK"><span class="bn">TRANSMAK</span></div>
+<div class="bchip" data-b="WAGNER"><span class="bn">WAGNER</span></div>
+<div class="bchip" data-b="KEYANG 科本"><span class="bn">KEYANG 科本</span></div>
+<div class="bchip" data-b="WALLY"><span class="bn">WALLY</span></div>
+<div class="bchip" data-b="BOYI 博易"><span class="bn">BOYI 博易</span></div>
+<div class="bchip" data-b="HENRY YOU 恒友"><span class="bn">HENRY YOU 恒友</span></div>
+<div class="bchip" data-b="HOTO"><span class="bn">HOTO</span></div>
+<div class="bchip" data-b="LANGIRD"><span class="bn">LANGIRD</span></div>
+<div class="bchip" data-b="HILTI 喜利得"><img src="images/src/brands/logo.Hilti.png" alt="" loading="lazy"><span class="bn">HILTI 喜利得</span></div>
+<div class="bgrp">Stanley Black &amp; Decker 史丹利百得 · 15</div>
+<div class="bchip" data-b="DEWALT"><img src="images/src/brands/logo.DEWALT.png" alt="" loading="lazy"><span class="bn">DEWALT</span></div>
+<div class="bchip" data-b="STANLEY"><img src="images/src/brands/logo.史丹利.webp" alt="" loading="lazy"><span class="bn">STANLEY</span></div>
+<div class="bchip" data-b="CRAFTSMAN"><img src="images/src/brands/logo.Craftsman.png" alt="" loading="lazy"><span class="bn">CRAFTSMAN</span></div>
+<div class="bchip" data-b="BLACK+DECKER"><img src="images/src/brands/logo.black&amp;decker.png" alt="" loading="lazy"><span class="bn">BLACK+DECKER</span></div>
+<div class="bchip" data-b="IRWIN"><img src="images/src/brands/logo.IRWIN.svg" alt="" loading="lazy"><span class="bn">IRWIN</span></div>
+<div class="bchip" data-b="PROTO"><span class="bn">PROTO</span></div>
+<div class="bchip" data-b="LENOX"><img src="images/src/brands/logo.LENOX.png" alt="" loading="lazy"><span class="bn">LENOX</span></div>
+<div class="bchip" data-b="PORTER-CABLE"><span class="bn">PORTER-CABLE</span></div>
+<div class="bchip" data-b="MAC TOOLS"><span class="bn">MAC TOOLS</span></div>
+<div class="bchip" data-b="VIDMAR"><span class="bn">VIDMAR</span></div>
+<div class="bchip" data-b="BOSTITCH"><span class="bn">BOSTITCH</span></div>
+<div class="bchip" data-b="POWERS"><span class="bn">POWERS</span></div>
+<div class="bchip" data-b="SIDCHROME"><span class="bn">SIDCHROME</span></div>
+<div class="bchip" data-b="USAG"><span class="bn">USAG</span></div>
+<div class="bchip" data-b="CRIBMASTER"><span class="bn">CRIBMASTER</span></div>
+<div class="bgrp">巨星科技 GreatStar · 15</div>
+<div class="bchip" data-b="LISTA"><img src="images/src/brands/logo.LISTA.svg" alt="" loading="lazy"><span class="bn">LISTA</span></div>
+<div class="bchip" data-b="ARROW"><span class="bn">ARROW</span></div>
+<div class="bchip" data-b="SK"><span class="bn">SK</span></div>
+<div class="bchip" data-b="SHOP-VAC"><img src="images/src/brands/logo.SHOP-VAC.png" alt="" loading="lazy"><span class="bn">SHOP-VAC</span></div>
+<div class="bchip" data-b="BeA"><span class="bn">BeA</span></div>
+<div class="bchip" data-b="DuraTech"><span class="bn">DuraTech</span></div>
+<div class="bchip" data-b="Goldblatt"><span class="bn">Goldblatt</span></div>
+<div class="bchip" data-b="WORKPRO"><span class="bn">WORKPRO</span></div>
+<div class="bchip" data-b="OLEI"><span class="bn">OLEI</span></div>
+<div class="bchip" data-b="EverBrite"><span class="bn">EverBrite</span></div>
+<div class="bchip" data-b="PREXISO"><span class="bn">PREXISO</span></div>
+<div class="bchip" data-b="PONY"><span class="bn">PONY</span></div>
+<div class="bchip" data-b="JORGENSEN"><span class="bn">JORGENSEN</span></div>
+<div class="bchip" data-b="SWISS+TECH"><span class="bn">SWISS+TECH</span></div>
+<div class="bchip" data-b="SHEFFIELD"><span class="bn">SHEFFIELD</span></div>
+<div class="bgrp">Apex Tool Group · 13</div>
+<div class="bchip" data-b="Xcelite"><span class="bn">Xcelite</span></div>
+<div class="bchip" data-b="Weller"><img src="images/src/brands/logo.Weller.png" alt="" loading="lazy"><span class="bn">Weller</span></div>
+<div class="bchip" data-b="SATA"><span class="bn">SATA</span></div>
+<div class="bchip" data-b="Doto"><span class="bn">Doto</span></div>
+<div class="bchip" data-b="Cleco"><img src="images/src/brands/logo.Cleco.svg" alt="" loading="lazy"><span class="bn">Cleco</span></div>
+<div class="bchip" data-b="Crescent"><img src="images/src/brands/logo.Crescent.png" alt="" loading="lazy"><span class="bn">Crescent</span></div>
+<div class="bchip" data-b="Wiss"><span class="bn">Wiss</span></div>
+<div class="bchip" data-b="Lufkin"><span class="bn">Lufkin</span></div>
+<div class="bchip" data-b="Jacobs"><span class="bn">Jacobs</span></div>
+<div class="bchip" data-b="Campbell"><span class="bn">Campbell</span></div>
+<div class="bchip" data-b="GearWrench"><img src="images/src/brands/logo.GearWrench.png" alt="" loading="lazy"><span class="bn">GearWrench</span></div>
+<div class="bchip" data-b="Master Power"><span class="bn">Master Power</span></div>
+<div class="bchip" data-b="Apex"><span class="bn">Apex</span></div>
+<div class="bgrp">INGCO 集团 · 11</div>
+<div class="bchip" data-b="INGCO"><img src="images/src/images/INGCO/fa04eefb7d04.png" alt="" loading="lazy"><span class="bn">INGCO</span></div>
+<div class="bchip" data-b="YAT"><img src="images/src/brands/logo.亚特.png" alt="" loading="lazy"><span class="bn">YAT</span></div>
+<div class="bchip" data-b="BOJET"><span class="bn">BOJET</span></div>
+<div class="bchip" data-b="SENIX"><span class="bn">SENIX</span></div>
+<div class="bchip" data-b="CROWN"><span class="bn">CROWN</span></div>
+<div class="bchip" data-b="DWT"><span class="bn">DWT</span></div>
+<div class="bchip" data-b="TOSAN"><span class="bn">TOSAN</span></div>
+<div class="bchip" data-b="MYTOL"><span class="bn">MYTOL</span></div>
+<div class="bchip" data-b="GFORCE"><span class="bn">GFORCE</span></div>
+<div class="bchip" data-b="YARD FORCE"><span class="bn">YARD FORCE</span></div>
+<div class="bchip" data-b="佳孚"><span class="bn">佳孚</span></div>
+<div class="bgrp">Robert Bosch 博世集团 · 10</div>
+<div class="bchip" data-b="BOSCH"><img src="images/src/brands/logo.Bosch.png" alt="" loading="lazy"><span class="bn">BOSCH</span></div>
+<div class="bchip" data-b="DREMEL"><img src="images/src/brands/logo.Dremel.png" alt="" loading="lazy"><span class="bn">DREMEL</span></div>
+<div class="bchip" data-b="FREUD"><span class="bn">FREUD</span></div>
+<div class="bchip" data-b="DIABLO"><span class="bn">DIABLO</span></div>
+<div class="bchip" data-b="ROTATAPE"><span class="bn">ROTATAPE</span></div>
+<div class="bchip" data-b="CMT"><span class="bn">CMT</span></div>
+<div class="bchip" data-b="TIF"><span class="bn">TIF</span></div>
+<div class="bchip" data-b="TELEX"><span class="bn">TELEX</span></div>
+<div class="bchip" data-b="VOLCANO"><span class="bn">VOLCANO</span></div>
+<div class="bchip" data-b="WORCESTER"><span class="bn">WORCESTER</span></div>
+<div class="bgrp">ITW 伊利诺伊工具 · 9</div>
+<div class="bchip" data-b="HOBART"><span class="bn">HOBART</span></div>
+<div class="bchip" data-b="MILLER"><span class="bn">MILLER</span></div>
+<div class="bchip" data-b="BERNARD"><span class="bn">BERNARD</span></div>
+<div class="bchip" data-b="GRK"><span class="bn">GRK</span></div>
+<div class="bchip" data-b="PASLODE"><img src="images/src/brands/logo.Paslode.png" alt="" loading="lazy"><span class="bn">PASLODE</span></div>
+<div class="bchip" data-b="SPIT"><span class="bn">SPIT</span></div>
+<div class="bchip" data-b="DUO-FAST"><span class="bn">DUO-FAST</span></div>
+<div class="bchip" data-b="NKT"><span class="bn">NKT</span></div>
+<div class="bchip" data-b="TAPCON"><span class="bn">TAPCON</span></div>
+<div class="bgrp">TTI 创科实业 Techtronic Industries · 9</div>
+<div class="bchip" data-b="Milwaukee"><img src="images/src/brands/logo.Milwaukee.png" alt="" loading="lazy"><span class="bn">Milwaukee</span></div>
+<div class="bchip" data-b="RYOBI"><img src="images/src/brands/logo.RYOBI.png" alt="" loading="lazy"><span class="bn">RYOBI</span></div>
+<div class="bchip" data-b="AEG"><img src="images/src/brands/logo.AEG.png" alt="" loading="lazy"><span class="bn">AEG</span></div>
+<div class="bchip" data-b="Empire"><span class="bn">Empire</span></div>
+<div class="bchip" data-b="Homelite"><img src="images/src/brands/logo.Homelite.svg" alt="" loading="lazy"><span class="bn">Homelite</span></div>
+<div class="bchip" data-b="Oreck"><span class="bn">Oreck</span></div>
+<div class="bchip" data-b="Vax"><span class="bn">Vax</span></div>
+<div class="bchip" data-b="Hoover"><span class="bn">Hoover</span></div>
+<div class="bchip" data-b="Dirt Devil"><span class="bn">Dirt Devil</span></div>
+<div class="bgrp">Snap-on 实耐宝 · 8</div>
+<div class="bchip" data-b="SNAP-ON"><img src="images/src/brands/logo.Snap-on.gif" alt="" loading="lazy"><span class="bn">SNAP-ON</span></div>
+<div class="bchip" data-b="SIOUX"><span class="bn">SIOUX</span></div>
+<div class="bchip" data-b="WILLIAMS"><span class="bn">WILLIAMS</span></div>
+<div class="bchip" data-b="BAHCO"><img src="images/src/brands/logo.Bahco.png" alt="" loading="lazy"><span class="bn">BAHCO</span></div>
+<div class="bchip" data-b="CARTEC"><span class="bn">CARTEC</span></div>
+<div class="bchip" data-b="PRO-CUT"><span class="bn">PRO-CUT</span></div>
+<div class="bchip" data-b="CAR-O-LINER"><span class="bn">CAR-O-LINER</span></div>
+<div class="bchip" data-b="JOSAM"><span class="bn">JOSAM</span></div>
+<div class="bgrp">WernerCo 梯子集团 · 8</div>
+<div class="bchip" data-b="WERNER"><span class="bn">WERNER</span></div>
+<div class="bchip" data-b="Centaure"><span class="bn">Centaure</span></div>
+<div class="bchip" data-b="CLIMB TECH"><span class="bn">CLIMB TECH</span></div>
+<div class="bchip" data-b="duarib"><span class="bn">duarib</span></div>
+<div class="bchip" data-b="Hämmerlin"><span class="bn">Hämmerlin</span></div>
+<div class="bchip" data-b="ZARGES"><span class="bn">ZARGES</span></div>
+<div class="bchip" data-b="Weather Guard"><span class="bn">Weather Guard</span></div>
+<div class="bchip" data-b="BAILEY"><span class="bn">BAILEY</span></div>
+<div class="bgrp">Atlas Copco 阿特拉斯·科普柯 · 6</div>
+<div class="bchip" data-b="ABAC"><span class="bn">ABAC</span></div>
+<div class="bchip" data-b="FUJI"><span class="bn">FUJI</span></div>
+<div class="bchip" data-b="APT"><span class="bn">APT</span></div>
+<div class="bchip" data-b="Chicago Pneumatic"><span class="bn">Chicago Pneumatic</span></div>
+<div class="bchip" data-b="Desoutter"><span class="bn">Desoutter</span></div>
+<div class="bchip" data-b="Atlas Copco"><span class="bn">Atlas Copco</span></div>
+<div class="bgrp">宁波大叶园林设备 · 6</div>
+<div class="bchip" data-b="DAYE"><span class="bn">DAYE</span></div>
+<div class="bchip" data-b="solo"><span class="bn">solo</span></div>
+<div class="bchip" data-b="AL-KO"><span class="bn">AL-KO</span></div>
+<div class="bchip" data-b="Masport"><span class="bn">Masport</span></div>
+<div class="bchip" data-b="MORRISON"><span class="bn">MORRISON</span></div>
+<div class="bchip" data-b="MOWBOX"><span class="bn">MOWBOX</span></div>
+<div class="bgrp">Emerson 艾默生电气 · 5</div>
+<div class="bchip" data-b="RIDGID"><img src="images/src/brands/logo.RIDGID.png" alt="" loading="lazy"><span class="bn">RIDGID</span></div>
+<div class="bchip" data-b="KlauKe"><span class="bn">KlauKe</span></div>
+<div class="bchip" data-b="GREENLEE"><span class="bn">GREENLEE</span></div>
+<div class="bchip" data-b="ProTeam"><span class="bn">ProTeam</span></div>
+<div class="bchip" data-b="Workshop"><span class="bn">Workshop</span></div>
+<div class="bgrp">Husqvarna 富世华集团 · 5</div>
+<div class="bchip" data-b="HUSQVARNA"><img src="images/src/brands/logo.Husqvarna.png" alt="" loading="lazy"><span class="bn">HUSQVARNA</span></div>
+<div class="bchip" data-b="GARDENA"><img src="images/src/brands/logo.Gardena.svg" alt="" loading="lazy"><span class="bn">GARDENA</span></div>
+<div class="bchip" data-b="KLIPPO"><span class="bn">KLIPPO</span></div>
+<div class="bchip" data-b="McCULLOCH"><span class="bn">McCULLOCH</span></div>
+<div class="bchip" data-b="weed eater"><span class="bn">weed eater</span></div>
+<div class="bgrp">Kyocera 京瓷 · 5</div>
+<div class="bchip" data-b="EXPANDET"><span class="bn">EXPANDET</span></div>
+<div class="bchip" data-b="InterDiamant"><span class="bn">InterDiamant</span></div>
+<div class="bchip" data-b="MURO"><span class="bn">MURO</span></div>
+<div class="bchip" data-b="SENCO"><span class="bn">SENCO</span></div>
+<div class="bchip" data-b="TyTecker"><span class="bn">TyTecker</span></div>
+<div class="bgrp">Vontier / Fortive · 5</div>
+<div class="bchip" data-b="MATCO TOOLS"><span class="bn">MATCO TOOLS</span></div>
+<div class="bchip" data-b="GILBARCO VEEDER-ROOT"><span class="bn">GILBARCO VEEDER-ROOT</span></div>
+<div class="bchip" data-b="TEKTRONIX"><span class="bn">TEKTRONIX</span></div>
+<div class="bchip" data-b="FLUKE"><span class="bn">FLUKE</span></div>
+<div class="bchip" data-b="INDUSTRIAL SCIENTIFIC"><span class="bn">INDUSTRIAL SCIENTIFIC</span></div>
+<div class="bgrp">Chervon 泉峰控股 · 4</div>
+<div class="bchip" data-b="EGO"><img src="images/src/brands/logo.EGO.png" alt="" loading="lazy"><span class="bn">EGO</span></div>
+<div class="bchip" data-b="FLEX"><img src="images/src/brands/logo.FLEX.png" alt="" loading="lazy"><span class="bn">FLEX</span></div>
+<div class="bchip" data-b="SKIL"><img src="images/src/images/SKIL/000ca2dbff47.jpg" alt="" loading="lazy"><span class="bn">SKIL</span></div>
+<div class="bchip" data-b="DEVON 大有"><img src="images/src/brands/logo.大有.png" alt="" loading="lazy"><span class="bn">DEVON 大有</span></div>
+<div class="bgrp">TTS / Festool 费斯托集团 · 4</div>
+<div class="bchip" data-b="FESTOOL"><img src="images/src/images/FESTOOL/201464.webp" alt="" loading="lazy"><span class="bn">FESTOOL</span></div>
+<div class="bchip" data-b="TANOS"><span class="bn">TANOS</span></div>
+<div class="bchip" data-b="SHAPER"><span class="bn">SHAPER</span></div>
+<div class="bchip" data-b="exoIQ"><span class="bn">exoIQ</span></div>
+<div class="bgrp">Positec 宝时得 · 3</div>
+<div class="bchip" data-b="WORX"><img src="images/src/brands/logo.威克士.png" alt="" loading="lazy"><span class="bn">WORX</span></div>
+<div class="bchip" data-b="KRESS"><img src="images/src/brands/logo.威克士.png" alt="" loading="lazy"><span class="bn">KRESS</span></div>
+<div class="bchip" data-b="ROCKWELL"><img src="images/src/brands/logo.威克士.png" alt="" loading="lazy"><span class="bn">ROCKWELL</span></div>
+<div class="bgrp">江苏东成电动工具 · 3</div>
+<div class="bchip" data-b="东成 DongCheng"><img src="images/src/brands/logo.东成.png" alt="" loading="lazy"><span class="bn">东成 DongCheng</span></div>
+<div class="bchip" data-b="DCA"><img src="images/src/brands/logo.dca.png" alt="" loading="lazy"><span class="bn">DCA</span></div>
+<div class="bchip" data-b="DCK"><img src="images/src/brands/logo.dck.png" alt="" loading="lazy"><span class="bn">DCK</span></div>
+<div class="bgrp">Ingersoll Rand 英格索兰 · 2</div>
+<div class="bchip" data-b="INGERSOLL RAND"><span class="bn">INGERSOLL RAND</span></div>
+<div class="bchip" data-b="CHAMPION"><span class="bn">CHAMPION</span></div>
+<div class="bgrp">KKR / HiKOKI 高壹工机 · 2</div>
+<div class="bchip" data-b="metabo"><img src="images/src/brands/logo.Metabo.png" alt="" loading="lazy"><span class="bn">metabo</span></div>
+<div class="bchip" data-b="HiKOKI"><img src="images/src/brands/logo.HiKOKI.png" alt="" loading="lazy"><span class="bn">HiKOKI</span></div>
+<div class="bgrp">Lowe&#x27;s 劳氏（渠道自有品牌） · 2</div>
+<div class="bchip" data-b="KOBALT"><span class="bn">KOBALT</span></div>
+<div class="bchip" data-b="BLUE HAWK"><span class="bn">BLUE HAWK</span></div>
+<div class="bgrp">The Home Depot 家得宝（渠道自有品牌） · 2</div>
+<div class="bchip" data-b="HUSKY"><span class="bn">HUSKY</span></div>
+<div class="bchip" data-b="HDX"><span class="bn">HDX</span></div>
+<div class="bgrp">Yamabiko 山彦（ECHO/Shindaiwa） · 2</div>
+<div class="bchip" data-b="ECHO"><img src="images/src/brands/logo.ECHO.png" alt="" loading="lazy"><span class="bn">ECHO</span></div>
+<div class="bchip" data-b="Shindaiwa"><span class="bn">Shindaiwa</span></div>
+<div class="bgrp">锐奇股份 KEN · 2</div>
+<div class="bchip" data-b="KEN 锐奇"><img src="images/src/brands/logo.锐奇.png" alt="" loading="lazy"><span class="bn">KEN 锐奇</span></div>
+<div class="bchip" data-b="VAF"><img src="images/src/brands/logo.锐奇.png" alt="" loading="lazy"><span class="bn">VAF</span></div>
+<div class="bgrp">Hilti 喜利得集团 · 1</div>
+<div class="bchip" data-b="HILTI"><img src="images/src/brands/logo.Hilti.png" alt="" loading="lazy"><span class="bn">HILTI</span></div>
+<div class="bgrp">Makita 牧田 · 1</div>
+<div class="bchip" data-b="MAKITA"><img src="images/src/brands/logo.Makita.png" alt="" loading="lazy"><span class="bn">MAKITA</span></div>
+<div class="bgrp">Panasonic 松下 · 1</div>
+<div class="bchip" data-b="Panasonic"><img src="images/src/brands/logo.Panasonic.png" alt="" loading="lazy"><span class="bn">Panasonic</span></div>
+<div class="bgrp">安海 EINHELL · 1</div>
+<div class="bchip" data-b="EINHELL 安海"><img src="images/src/brands/logo.Einhell.png" alt="" loading="lazy"><span class="bn">EINHELL 安海</span></div>
+<div class="bgrp">得力工具 Deli Tools（得力集团旗下工具品牌） · 1</div>
+<div class="bchip" data-b="DELI 得力"><img src="images/src/brands/logo.得力.png" alt="" loading="lazy"><span class="bn">DELI 得力</span></div>
+<div class="bgrp">格力博 Greenworks · 1</div>
+<div class="bchip" data-b="Greenworks 格力博"><img src="images/src/brands/logo.格力博.png" alt="" loading="lazy"><span class="bn">Greenworks 格力博</span></div>
+<div class="bgrp">江苏大艺 DAYI · 1</div>
+<div class="bchip" data-b="大艺"><img src="images/src/brands/logo.大艺.png" alt="" loading="lazy"><span class="bn">大艺</span></div>
+<div class="bgrp">泛音 FEIN · 1</div>
+<div class="bchip" data-b="FEIN 泛音"><img src="images/src/brands/logo.FEIN.png" alt="" loading="lazy"><span class="bn">FEIN 泛音</span></div>
+<div class="bgrp">浙江中坚 TOPSUN · 1</div>
+<div class="bchip" data-b="TOPSUN 中坚"><img src="images/src/images/中坚/00aad043c82f.jpg" alt="" loading="lazy"><span class="bn">TOPSUN 中坚</span></div>
+<div class="bgrp">浙江博大 BODA · 1</div>
+<div class="bchip" data-b="BODA 博大"><img src="images/src/brands/logo.博大.png" alt="" loading="lazy"><span class="bn">BODA 博大</span></div>
 </div>
+<h3 class="rest-h">其余独立品牌（源图收录，暂无公开资料与商标）</h3>
+<div class="rest-list"><span class="chip">KEYANG 科本</span><span class="chip">WALLY</span><span class="chip">BOYI 博易</span><span class="chip">HENRY YOU 恒友</span><span class="chip">HOTO</span><span class="chip">LANGIRD</span><span class="chip">GESIPA</span><span class="chip">virax</span><span class="chip">MONTIPOWER</span><span class="chip">Eibenstock</span><span class="chip">starmix</span><span class="chip">Steinel</span><span class="chip">Press Air</span><span class="chip">ROKAMAT</span><span class="chip">holmatro</span><span class="chip">JOST</span><span class="chip">edding</span><span class="chip">RICO</span><span class="chip">SÜSEEKER</span><span class="chip">BIRCHMEIER</span><span class="chip">ENERPAC</span><span class="chip">BECK</span><span class="chip">FELDER</span><span class="chip">iMEX</span><span class="chip">COX</span><span class="chip">cleancraft</span><span class="chip">LEDLENSER</span><span class="chip">AAI</span><span class="chip">alcraft</span><span class="chip">ALMI</span><span class="chip">BEP</span><span class="chip">fischer</span><span class="chip">FÖRCH</span><span class="chip">HONSEL</span><span class="chip">KlauKe</span><span class="chip">KÜMTERT</span><span class="chip">LENA LIGHTING</span><span class="chip">mato</span><span class="chip">MESTO</span><span class="chip">MK</span><span class="chip">ORGAPACK</span><span class="chip">PLANUM</span><span class="chip">SIGNODE</span><span class="chip">SONLUX</span><span class="chip">steinel</span><span class="chip">shapex</span><span class="chip">TITAN</span><span class="chip">TRANSMAK</span><span class="chip">WAGNER</span></div>
+<div class="modal" id="bmodal"><div class="mbox"><button class="mclose" id="mclose" aria-label="关闭">×</button><div id="mbody"></div></div></div>
+<script>const BD={"Milwaukee": {"name": "Milwaukee", "group": "TTI 创科实业 Techtronic Industries", "lib": "美沃奇", "cnt": 101, "spec": 101, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.Milwaukee.png", "intro": "1924 年创立于美国，2005 年被 TTI 收购；M18/M12 锂电平台是北美专业工地的事实标配，走重型专业路线", "product": "无刷电钻/冲击起子、角磨机、锂电冲击扳手、PACKOUT 存储、工地照明", "country": "中国香港", "site": "https://www.milwaukeetool.com/", "site_note": "TTI 集团入口 ttigroup.com；品牌站 milwaukeetool.com"}, "RYOBI": {"name": "RYOBI", "group": "TTI 创科实业 Techtronic Industries", "lib": "RYOBI", "cnt": 500, "spec": 414, "nospec": 86, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.RYOBI.png", "intro": "日本 Ryobi 品牌授权 TTI 在北美/欧洲运营；ONE+ 平台电池跨 300 余款产品通用，主打 DIY 与家用性价比", "product": "18V ONE+ 锂电电钻/起子、割草机、吹叶机、清洁设备", "country": "中国香港", "site": "https://www.ryobitools.com/", "site_note": "TTI 旗下品牌站"}, "AEG": {"name": "AEG", "group": "TTI 创科实业 Techtronic Industries", "lib": "AEG", "cnt": 201, "spec": 201, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.AEG.png", "intro": "德国 AEG 品牌授权 TTI 用于电动工具，定位欧洲专业与半专业市场，产品线与 Milwaukee 分层", "product": "专业电钻、角磨机、锂电冲击工具、园林工具", "country": "中国香港", "site": "https://www.aeg-powertools.eu/", "site_note": "TTI 旗下；产品目录在 en-eu"}, "Empire": {"name": "Empire", "group": "TTI 创科实业 Techtronic Industries", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "TTI 旗下测量类品牌，主要在北美五金渠道销售，无独立品牌站", "product": "水平尺、角度尺、测量与布局工具", "country": "中国香港", "site": "", "site_note": ""}, "Homelite": {"name": "Homelite", "group": "TTI 创科实业 Techtronic Industries", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.Homelite.svg", "intro": "美国老牌园林工具品牌，TTI 户外板块，现多走入门价位", "product": "电链锯、割草机、吹叶机等园林工具", "country": "中国香港", "site": "", "site_note": ""}, "Oreck": {"name": "Oreck", "group": "TTI 创科实业 Techtronic Industries", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1963 年创立于美国，以 8 磅轻量立式机闻名，TTI 商用清洁线", "product": "轻量立式吸尘器、商用吸尘器", "country": "中国香港", "site": "https://www.oreck.com/", "site_note": "已核验：Oreck 官方吸尘器/空气净化产品站"}, "Vax": {"name": "Vax", "group": "TTI 创科实业 Techtronic Industries", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "英国清洁电器品牌，TTI 欧洲清洁板块主力，主打地毯与硬地面清洗", "product": "洗地机、地毯清洗机、无线吸尘器", "country": "中国香港", "site": "https://www.vax.co.uk/", "site_note": "已核验：VAX 英国官方清洁设备产品站"}, "Hoover": {"name": "Hoover", "group": "TTI 创科实业 Techtronic Industries", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1908 年创立于美国，TTI 旗下清洁品牌，北美家用清洁市场老牌", "product": "立式/卧式吸尘器、地毯清洗机、商用清洁设备", "country": "中国香港", "site": "https://www.hoover.com/", "site_note": "已核验：Hoover 美国官方清洁设备产品站"}, "Dirt Devil": {"name": "Dirt Devil", "group": "TTI 创科实业 Techtronic Industries", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "美国入门级清洁品牌，价格亲民，走商超渠道", "product": "手持/立式吸尘器、无线吸尘器", "country": "中国香港", "site": "https://www.dirtdevil.com/", "site_note": "已核验：Dirt Devil 美国官方吸尘器产品站"}, "DEWALT": {"name": "DEWALT", "group": "Stanley Black & Decker 史丹利百得", "lib": "得伟", "cnt": 593, "spec": 337, "nospec": 256, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.DEWALT.png", "intro": "1924 年起家，专业级标杆品牌；黄黑配色，北美与欧洲专业市场占有率高，强在耐用工况与锂电平台", "product": "20V MAX 电钻/冲击起子、电锤、角磨机、圆锯、工地存储", "country": "美国", "site": "https://www.dewalt.com/", "site_note": "SBD 旗下，品牌站 dewalt.com"}, "STANLEY": {"name": "STANLEY", "group": "Stanley Black & Decker 史丹利百得", "lib": "史丹利", "cnt": 448, "spec": 213, "nospec": 235, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.史丹利.webp", "intro": "1843 年创立于美国，手工具与测量老牌，商超与专业渠道并行", "product": "卷尺、水平尺、手工具、工具箱、存储系统", "country": "美国", "site": "https://www.stanleytools.com/", "site_note": "SBD 集团入口是 stanleyblackanddecker.com；品牌站 stanleytools.com"}, "CRAFTSMAN": {"name": "CRAFTSMAN", "group": "Stanley Black & Decker 史丹利百得", "lib": "Craftsman", "cnt": 73, "spec": 6, "nospec": 67, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.Craftsman.png", "intro": "1927 年创立，原西尔斯自有品牌，2017 年被史丹利百得收购，北美 DIY 与半专业主力", "product": "手工具、工具箱、20V 锂电工具、园林机械", "country": "美国", "site": "https://www.craftsman.com/en-us", "site_note": "/products/ 重定向到 en-us 首页，目录需站内进入"}, "BLACK+DECKER": {"name": "BLACK+DECKER", "group": "Stanley Black & Decker 史丹利百得", "lib": "Black+Decker", "cnt": 500, "spec": 500, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.black&decker.png", "intro": "1910 年创立，家用 DIY 工具代表品牌，价格亲民，主打入门与家用场景", "product": "电钻、曲线锯、打磨机、园林工具、家用清洁", "country": "美国", "site": "https://www.blackanddecker.com/", "site_note": "SBD 旗下品牌站；CLI 遇 Cloudflare 校验，浏览器历史可访问"}, "IRWIN": {"name": "IRWIN", "group": "Stanley Black & Decker 史丹利百得", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.IRWIN.svg", "intro": "1885 年创立于美国，钻削与夹持类附件强项，专业工地耗材品牌", "product": "钻头、开孔器、台虎钳、夹具、木工工具", "country": "美国", "site": "https://www.irwintools.com/", "site_note": "已纠正：irwin.com 非工具品牌站"}, "PROTO": {"name": "PROTO", "group": "Stanley Black & Decker 史丹利百得", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "LENOX": {"name": "LENOX", "group": "Stanley Black & Decker 史丹利百得", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.LENOX.png", "intro": "1915 年创立于美国，金属切割与锯切耗材专业品牌", "product": "带锯条、开孔锯、切割片、手锯", "country": "美国", "site": "https://www.lenoxtools.com/", "site_note": "已核验：LENOX Tools 官方锯条/工具产品站；不用同名 lenox.com"}, "LISTA": {"name": "LISTA", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.LISTA.svg", "intro": "瑞士/德国工业存储品牌，巨星旗下，车间与仓储用", "product": "工业存储柜、工位系统、工具车", "country": "中国", "site": "https://www.listastorage.com/", "site_note": "已纠正：listaintl.com 跳转后的 LISTA 官方产品站"}, "PORTER-CABLE": {"name": "PORTER-CABLE", "group": "Stanley Black & Decker 史丹利百得", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1906 年创立于美国，专业木工与电动工具品牌，现主攻北美专业渠道", "product": "电钻、圆锯、木工工具、台式工具", "country": "美国", "site": "https://www.portercable.com/", "site_note": "已核验：PORTER-CABLE 官方电动工具产品站"}, "MAC TOOLS": {"name": "MAC TOOLS", "group": "Stanley Black & Decker 史丹利百得", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "VIDMAR": {"name": "VIDMAR", "group": "Stanley Black & Decker 史丹利百得", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "BOSTITCH": {"name": "BOSTITCH", "group": "Stanley Black & Decker 史丹利百得", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1896 年创立于美国，气动钉枪与紧固系统老牌，建筑与家具制造常用", "product": "气动钉枪、打钉机、紧固件、空压机", "country": "美国", "site": "https://www.bostitch.com/", "site_note": "已核验：BOSTITCH 官方钉枪/工具产品站"}, "POWERS": {"name": "POWERS", "group": "Stanley Black & Decker 史丹利百得", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "SIDCHROME": {"name": "SIDCHROME", "group": "Stanley Black & Decker 史丹利百得", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "USAG": {"name": "USAG", "group": "Stanley Black & Decker 史丹利百得", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "CRIBMASTER": {"name": "CRIBMASTER", "group": "Stanley Black & Decker 史丹利百得", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "HILTI": {"name": "HILTI", "group": "Hilti 喜利得集团", "lib": "喜利得", "cnt": 107, "spec": 107, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.Hilti.png", "intro": "1941 年创立于列支敦士登，家族企业；建筑锚固与重型钻孔全球标杆，直营+租赁+服务模式，价格高", "product": "电锤、金刚石钻孔、锚栓与化学锚固、切割与拆除工具、测量系统", "country": "列支敦士登", "site": "https://www.hilti.com/", "site_note": "hilti.group 是集团；hilti.com 是产品站"}, "BOSCH": {"name": "BOSCH", "group": "Robert Bosch 博世集团", "lib": "博世", "cnt": 415, "spec": 400, "nospec": 15, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.Bosch.png", "intro": "1886 年创立于德国斯图加特；博世电动工具事业部覆盖专业蓝标与家用绿标两条线，全球市占第一梯队", "product": "电锤、角磨机、冲击起子、测距仪、园林工具、专业附件", "country": "德国", "site": "https://www.bosch-professional.com/", "site_note": "bosch.com 是集团；专业工具站 bosch-professional.com"}, "DREMEL": {"name": "DREMEL", "group": "Robert Bosch 博世集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.Dremel.png", "intro": "1932 年创立于美国，1993 年并入博世；小型旋转工具品类开创者，DIY 精修与模型制作常用", "product": "电磨机、旋转工具、精修附件、雕刻工具", "country": "德国", "site": "https://www.dremel.com/", "site_note": "博世旗下；/products/ 跳地区选择，首页即品牌入口"}, "FREUD": {"name": "FREUD", "group": "Robert Bosch 博世集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "DIABLO": {"name": "DIABLO", "group": "Robert Bosch 博世集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "ROTATAPE": {"name": "ROTATAPE", "group": "Robert Bosch 博世集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "CMT": {"name": "CMT", "group": "Robert Bosch 博世集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "TIF": {"name": "TIF", "group": "Robert Bosch 博世集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "TELEX": {"name": "TELEX", "group": "Robert Bosch 博世集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "VOLCANO": {"name": "VOLCANO", "group": "Robert Bosch 博世集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "WORCESTER": {"name": "WORCESTER", "group": "Robert Bosch 博世集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "MAKITA": {"name": "MAKITA", "group": "Makita 牧田", "lib": "牧田", "cnt": 1193, "spec": 1062, "nospec": 131, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.Makita.png", "intro": "1915 年创立于日本爱知县安城市，全球最大专业电动工具制造商之一；18V/40V XGT 平台，9 家自置工厂，产品 1000 余种，1993 年在昆山设厂", "product": "无刷电钻/冲击起子、角磨机、电锤、切割机、木工机械、气动工具、园艺机械", "country": "日本", "site": "https://www.makitatools.com/", "site_note": "makita.com 是集团/IR；产品站 makitatools.com"}, "Panasonic": {"name": "Panasonic", "group": "Panasonic 松下", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.Panasonic.png", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "RIDGID": {"name": "RIDGID", "group": "Emerson 艾默生电气", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.RIDGID.png", "intro": "1923 年创立于美国，Emerson 旗下；管道安装与管工工具标杆，专业管道施工必备", "product": "套丝机、管钳、管道切割与坡口工具、工业吸尘器", "country": "美国", "site": "https://www.ridgid.com.cn/", "site_note": "已核验：RIDGID 里奇中国官方管道工具产品站"}, "KlauKe": {"name": "KlauKe", "group": "Emerson 艾默生电气", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1879 年创立于德国，Emerson 旗下；电力与线缆压接专业品牌", "product": "液压压接工具、剪切工具、电缆连接件", "country": "美国", "site": "https://www.klauke.com.cn/", "site_note": "已核验：Klauke 柯劳克中国官方电气连接工具产品站"}, "GREENLEE": {"name": "GREENLEE", "group": "Emerson 艾默生电气", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1862 年创立于美国，电工与线缆施工工具专业品牌", "product": "电缆压接工具、弯管机、电工钻孔工具、测试仪表", "country": "美国", "site": "https://www.greenlee.com/", "site_note": "已核验：GREENLEE 官方电气/电力工具产品站"}, "ProTeam": {"name": "ProTeam", "group": "Emerson 艾默生电气", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1987 年创立于美国，Emerson 旗下商用清洁品牌，酒店与办公楼保洁常用", "product": "商用背包吸尘器、工业吸尘器、HEPA 过滤", "country": "美国", "site": "https://www.proteam.emerson.com/", "site_note": "已纠正：proteam.com 非官方入口；ProTeam 隶属 Emerson，产品目录在 proteam.emerson.com"}, "Workshop": {"name": "Workshop", "group": "Emerson 艾默生电气", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "HOBART": {"name": "HOBART", "group": "ITW 伊利诺伊工具", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "MILLER": {"name": "MILLER", "group": "ITW 伊利诺伊工具", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "BERNARD": {"name": "BERNARD", "group": "ITW 伊利诺伊工具", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "GRK": {"name": "GRK", "group": "ITW 伊利诺伊工具", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "PASLODE": {"name": "PASLODE", "group": "ITW 伊利诺伊工具", "lib": "Paslode", "cnt": 3, "spec": 0, "nospec": 3, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.Paslode.png", "intro": "ITW 旗下品牌，燃气动力钉枪开创者，无气源工地场景常用，美国木结构施工主流", "product": "燃气钉枪、气动钉枪、紧固件", "country": "美国", "site": "https://www.paslode.com/", "site_note": "ITW 旗下；/products/ 404，首页即产品入口"}, "SPIT": {"name": "SPIT", "group": "ITW 伊利诺伊工具", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "ITW 旗下法国建筑紧固品牌，欧洲市场为主", "product": "火药射钉工具、建筑紧固系统", "country": "美国", "site": "https://www.spitpaslode.fr/en", "site_note": "已纠正：spitpaslode.com 是 ITW 品牌地图；SPIT 产品目录在 spitpaslode.fr/en"}, "DUO-FAST": {"name": "DUO-FAST", "group": "ITW 伊利诺伊工具", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "NKT": {"name": "NKT", "group": "ITW 伊利诺伊工具", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "TAPCON": {"name": "TAPCON", "group": "ITW 伊利诺伊工具", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "HUSQVARNA": {"name": "HUSQVARNA", "group": "Husqvarna 富世华集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.Husqvarna.png", "intro": "1689 年起家（瑞典），Husqvarna Group 旗下；园林与林业机械全球品牌，割草机器人品类领先", "product": "链锯、割草机器人 Automower、打草机、绿篱机、微耕机、林业装备", "country": "瑞典", "site": "https://www.husqvarna.com/", "site_note": "集团 husqvarnagroup.com；品牌 husqvarna.com"}, "GARDENA": {"name": "GARDENA", "group": "Husqvarna 富世华集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.Gardena.svg", "intro": "", "product": "", "country": "", "site": "https://www.gardena.com/int", "site_note": "Husqvarna 旗下；/products/ 404，首页即产品入口"}, "KLIPPO": {"name": "KLIPPO", "group": "Husqvarna 富世华集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "McCULLOCH": {"name": "McCULLOCH", "group": "Husqvarna 富世华集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "ABAC": {"name": "ABAC", "group": "Atlas Copco 阿特拉斯·科普柯", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "FUJI": {"name": "FUJI", "group": "Atlas Copco 阿特拉斯·科普柯", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "APT": {"name": "APT", "group": "Atlas Copco 阿特拉斯·科普柯", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Chicago Pneumatic": {"name": "Chicago Pneumatic", "group": "Atlas Copco 阿特拉斯·科普柯", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "Atlas Copco 旗下气动工具品牌，汽修与工业维修通用", "product": "气动扳手、气动打磨、工业气动工具、压缩机", "country": "瑞典", "site": "https://www.cp.com/en", "site_note": "官网产品目录"}, "Desoutter": {"name": "Desoutter", "group": "Atlas Copco 阿特拉斯·科普柯", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "Atlas Copco 旗下工业装配品牌，主打扭矩精度与产线追溯", "product": "电动拧紧枪、扭矩控制装配系统、工业电动工具", "country": "瑞典", "site": "https://www.desouttertools.com/", "site_note": "已纠正：desoutter.com 无效，使用官方站点"}, "Atlas Copco": {"name": "Atlas Copco", "group": "Atlas Copco 阿特拉斯·科普柯", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1873 年创立于瑞典，工业装配与压缩空气巨头，汽车产线拧紧工具主流供应商", "product": "工业拧紧系统、装配电动工具、气动工具、真空设备", "country": "瑞典", "site": "https://www.atlascopco.com.cn/zh-cn", "site_note": "已纠正：atlascopcogroup.com 是集团门户；产品站为 atlascopco.com.cn/zh-cn"}, "Xcelite": {"name": "Xcelite", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Weller": {"name": "Weller", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.Weller.png", "intro": "1945 年创立于美国，电子焊接工具标杆品牌，产线与维修通用", "product": "电烙铁、焊台、热风返修台、焊接配件", "country": "美国", "site": "https://www.weller-tools.com/asia/cn", "site_note": "Weller 官网亚洲/中文目录"}, "SATA": {"name": "SATA", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "Apex 旗下中国工业与汽修手工具品牌，国内 4S 店与工厂配套广泛", "product": "汽修手工具、套筒、扭力扳手、绝缘工具、存储", "country": "美国", "site": "https://www.satatools.com/", "site_note": "已核验：SATA 世达官方工具产品站"}, "Doto": {"name": "Doto", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Cleco": {"name": "Cleco", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.Cleco.svg", "intro": "1914 年起家，工业装配线气动工具专业品牌，汽车与航空产线常用", "product": "气动拧紧工具、装配用气动工具、铆接工具", "country": "美国", "site": "https://www.clecotools.com/", "site_note": "已纠正：cleco.com 反爬；Apex 旗下 Cleco 官方站为 clecotools.com"}, "Crescent": {"name": "Crescent", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.Crescent.png", "intro": "1907 年创立于美国，手工具老牌，北美五金渠道主力", "product": "扳手、钳类、螺丝批、套筒", "country": "美国", "site": "https://www.crescenttool.com/", "site_note": "已纠正：crescent.com 是地产公司；Crescent 工具属 Apex Tool Group"}, "Wiss": {"name": "Wiss", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1848 年创立于美国，金属剪切工具老牌，钣金与暖通常用", "product": "航空剪、铁皮剪、剪切工具", "country": "美国", "site": "https://www.crescenttool.com/all-tools/cutting-material-removal/cutting", "site_note": "已纠正：wiss.com 不可用；Wiss 剪切工具并入 Crescent 目录"}, "Lufkin": {"name": "Lufkin", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1869 年创立于美国，卷尺与测量工具传统品牌", "product": "卷尺、测距轮、水平测量工具", "country": "美国", "site": "https://www.crescenttool.com/all-tools/measuring-layout/tape-measures", "site_note": "已纠正：lufkin.com 是工业设备公司；Lufkin 卷尺并入 Crescent 目录"}, "Jacobs": {"name": "Jacobs", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Campbell": {"name": "Campbell", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "GearWrench": {"name": "GearWrench", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.GearWrench.png", "intro": "1993 年创立于美国，以棘轮扳手起家，北美汽修市场占有率高", "product": "棘轮扳手、套筒、汽修专用手工具", "country": "美国", "site": "https://www.gearwrench.com/", "site_note": "已核验：GEARWRENCH 官方汽车维修工具产品站"}, "Master Power": {"name": "Master Power", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Apex": {"name": "Apex", "group": "Apex Tool Group", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "Apex 集团工业紧固附件品牌，配套自动装配线与扭矩工具", "product": "工业批头、套筒、紧固附件", "country": "美国", "site": "", "site_note": ""}, "INGERSOLL RAND": {"name": "INGERSOLL RAND", "group": "Ingersoll Rand 英格索兰", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "CHAMPION": {"name": "CHAMPION", "group": "Ingersoll Rand 英格索兰", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "metabo": {"name": "metabo", "group": "KKR / HiKOKI 高壹工机", "lib": "麦太保", "cnt": 264, "spec": 264, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.Metabo.png", "intro": "1924 年创立于德国，金属加工与不锈钢打磨强项；CAS 跨品牌电池联盟发起者", "product": "角磨机、电锤、磁力钻、不锈钢加工工具、CAS 锂电", "country": "日本", "site": "https://www.metabo.com/", "site_note": "metabo.com 产品站；注意 Metabo HPT 是另一家"}, "HiKOKI": {"name": "HiKOKI", "group": "KKR / HiKOKI 高壹工机", "lib": "高壹工机", "cnt": 134, "spec": 122, "nospec": 12, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.HiKOKI.png", "intro": "原日立工机（1948 年），2017 年并入 KOKI；MultiVolt 36V/18V 双电压平台，主打建筑与金属加工", "product": "电锤、角磨机、切割机、锂电 MultiVolt 平台", "country": "日本", "site": "https://www.hikoki-powertools.com/", "site_note": "KKR 控股；HiKOKI 品牌站"}, "ECHO": {"name": "ECHO", "group": "Yamabiko 山彦（ECHO/Shindaiwa）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.ECHO.png", "intro": "", "product": "", "country": "", "site": "https://www.echo-usa.com/outdoor-power", "site_note": "Yamabiko 旗下；产品页路径 404，首页即产品入口"}, "Shindaiwa": {"name": "Shindaiwa", "group": "Yamabiko 山彦（ECHO/Shindaiwa）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "EGO": {"name": "EGO", "group": "Chervon 泉峰控股", "lib": "EGO", "cnt": 24, "spec": 24, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.EGO.png", "intro": "泉峰 2014 年创立的高端锂电园林品牌，56V ARC Lithium 平台，北美高端 OPE 市占领先", "product": "56V 锂电割草机、吹叶机、打草机、链锯、割草机器人", "country": "中国", "site": "https://egopowerplus.com/", "site_note": "泉峰集团入口；EGO 独立站"}, "FLEX": {"name": "FLEX", "group": "Chervon 泉峰控股", "lib": "福莱克斯", "cnt": 80, "spec": 80, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.FLEX.png", "intro": "1922 年创立于德国，1954 年发明世界首台角磨机；泉峰 2013 年收购，专业金属加工与石材打磨是强项", "product": "角磨机、抛光机、混凝土打磨机、锂电专业工具", "country": "中国", "site": "https://www.flex-tools.com/", "site_note": "泉峰旗下 FLEX 独立站"}, "SKIL": {"name": "SKIL", "group": "Chervon 泉峰控股", "lib": "SKIL", "cnt": 531, "spec": 531, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/images/SKIL/000ca2dbff47.jpg", "intro": "1924 年创立于美国，发明首台圆锯；2016 年被泉峰收购，覆盖 DIY 与轻专业市场", "product": "圆锯、曲线锯、电钻、台式工具、园林工具", "country": "中国", "site": "https://www.skil.com/", "site_note": "泉峰旗下 SKIL 独立站"}, "DEVON 大有": {"name": "DEVON 大有", "group": "Chervon 泉峰控股", "lib": "大有", "cnt": 178, "spec": 178, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.大有.png", "intro": "泉峰面向中国及亚洲的专业品牌，20V 锂电平台，国内专业渠道与工程市场为主", "product": "锂电电钻、角磨机、电锤、云石机、锂电平台工具", "country": "中国", "site": "https://www.devon.com.cn/", "site_note": "泉峰旗下；/product/ 返回 404 标题，首页即产品入口"}, "EXPANDET": {"name": "EXPANDET", "group": "Kyocera 京瓷", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "InterDiamant": {"name": "InterDiamant", "group": "Kyocera 京瓷", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "MURO": {"name": "MURO", "group": "Kyocera 京瓷", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "SENCO": {"name": "SENCO", "group": "Kyocera 京瓷", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "TyTecker": {"name": "TyTecker", "group": "Kyocera 京瓷", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "MATCO TOOLS": {"name": "MATCO TOOLS", "group": "Vontier / Fortive", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "GILBARCO VEEDER-ROOT": {"name": "GILBARCO VEEDER-ROOT", "group": "Vontier / Fortive", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "TEKTRONIX": {"name": "TEKTRONIX", "group": "Vontier / Fortive", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "FLUKE": {"name": "FLUKE", "group": "Vontier / Fortive", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1948 年创立于美国，Fortive 旗下；电气测试测量标杆，工业与现场维修首选", "product": "数字万用表、钳形表、红外测温、绝缘测试仪、校准设备", "country": "美国", "site": "https://www.fluke.com.cn/", "site_note": "已核验：FLUKE 福禄克中国官方测试仪器产品站"}, "INDUSTRIAL SCIENTIFIC": {"name": "INDUSTRIAL SCIENTIFIC", "group": "Vontier / Fortive", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "FESTOOL": {"name": "FESTOOL", "group": "TTS / Festool 费斯托集团", "lib": "费斯托", "cnt": 228, "spec": 205, "nospec": 23, "cover": "已覆盖", "note": "", "img": "images/src/images/FESTOOL/201464.webp", "intro": "1925 年创立于德国，TTS 旗下高端木工品牌；系统化集尘与精度著称，价格高", "product": "圆锯、铣机、集尘器、木工系统工具、锂电平台", "country": "德国", "site": "https://www.festool.com/", "site_note": "TTS 集团入口；festool.com 产品站"}, "TANOS": {"name": "TANOS", "group": "TTS / Festool 费斯托集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "德国品牌，TTS 旗下，Systainer 系统被多家工具厂采用为标准箱体", "product": "模块化工具箱、 Systainer 存储系统", "country": "德国", "site": "https://www.tanos.de/", "site_note": "已核验：TANOS 官方 systainer 工具箱产品站"}, "SHAPER": {"name": "SHAPER", "group": "TTS / Festool 费斯托集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "美国品牌，TTS 旗下；用数控替代传统雕刻机，木工数字化方向", "product": "手持数控切割工具、数字化木工设备", "country": "德国", "site": "https://shapertools.com/en-us", "site_note": "已核验：Shaper Tools 官方产品站（2027 年并入 Festool 前仍为该域名）"}, "exoIQ": {"name": "exoIQ", "group": "TTS / Festool 费斯托集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "SNAP-ON": {"name": "SNAP-ON", "group": "Snap-on 实耐宝", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.Snap-on.gif", "intro": "1920 年创立于美国，直营加盟车模式；高端汽修与工业维修工具标杆，价格高、服务强", "product": "汽修手工具、扭矩工具、诊断设备、工具车与存储", "country": "美国", "site": "https://www.snapon.com/", "site_note": "公司站兼品牌产品入口；/products/ 404"}, "SIOUX": {"name": "SIOUX", "group": "Snap-on 实耐宝", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1914 年创立于美国，气动工具专业品牌，工业打磨与装配", "product": "气动打磨机、气动工具、装配工具", "country": "美国", "site": "https://www.snapon.com.cn/brand/2.html", "site_note": "已纠正：sioux.com 是清洗设备公司；Sioux 属 Snap-on，用官方品牌页"}, "WILLIAMS": {"name": "WILLIAMS", "group": "Snap-on 实耐宝", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "BAHCO": {"name": "BAHCO", "group": "Snap-on 实耐宝", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.Bahco.png", "intro": "1886 年创立于瑞典，1999 年被 Snap-on 收购；欧洲手工具与锯类老牌", "product": "手锯、扳手、钳类、园林剪", "country": "美国", "site": "https://www.bahco.com/", "site_note": "已核验：BAHCO 官方手工具产品站"}, "CARTEC": {"name": "CARTEC", "group": "Snap-on 实耐宝", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "PRO-CUT": {"name": "PRO-CUT", "group": "Snap-on 实耐宝", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "CAR-O-LINER": {"name": "CAR-O-LINER", "group": "Snap-on 实耐宝", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "JOSAM": {"name": "JOSAM", "group": "Snap-on 实耐宝", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "WORX": {"name": "WORX", "group": "Positec 宝时得", "lib": "威克士", "cnt": 113, "spec": 113, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.威克士.png", "intro": "宝时得 2004 年创立的自主品牌，20V/40V 双平台，家用与半专业兼顾，国内电商渠道强势", "product": "锂电电钻、角磨机、吹叶机、割草机、清洗机", "country": "中国", "site": "https://www.worx.com/", "site_note": "positecgroup 集团入口；worx.com 品牌站"}, "KRESS": {"name": "KRESS", "group": "Positec 宝时得", "lib": "威克士", "cnt": 113, "spec": 113, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.威克士.png", "intro": "宝时得旗下品牌，源自德国，主打商用园林与专业市场，与 WORX 分层运营", "product": "商用锂电割草机、吹叶机、专业电动工具", "country": "中国", "site": "https://www.kress.com/en-gb/", "site_note": "官网地区产品目录"}, "ROCKWELL": {"name": "ROCKWELL", "group": "Positec 宝时得", "lib": "威克士", "cnt": 113, "spec": 113, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.威克士.png", "intro": "宝时得海外品牌，主攻北美与澳洲 DIY 渠道", "product": "台式木工机械、电钻、砂光机、园林工具", "country": "中国", "site": "https://www.rockwelltools.com/", "site_note": "已核验：Rockwell Tools 官方产品站（WebFetch 标题 Home - Rockwell Tools）"}, "ARROW": {"name": "ARROW", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1892 年创立于美国，射钉枪老牌，巨星收购后继续北美渠道运营", "product": "射钉枪、手动/电动钉枪、紧固件", "country": "中国", "site": "https://www.arrowtoolgroup.com/categories/tools/stapling/", "site_note": "已纠正：arrowfastener.com 跳转 Arrow Tool Group 官方站"}, "SK": {"name": "SK", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "美国专业手工具品牌，1923 年创立，巨星旗下", "product": "扳手、套筒、螺丝批、汽修手工具", "country": "中国", "site": "https://www.arrowtoolgroup.com/categories/sk-tools/", "site_note": "已纠正：SK Tools 官方目录（Arrow Tool Group）"}, "SHOP-VAC": {"name": "SHOP-VAC", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "images/src/brands/logo.SHOP-VAC.png", "intro": "1965 年创立于美国，干湿吸尘器老牌，巨星收购后保留品牌", "product": "干湿两用吸尘器、工业吸尘器", "country": "中国", "site": "https://www.shopvac.com/", "site_note": "已核验：Shop-Vac 官方干湿两用吸尘器产品站"}, "BeA": {"name": "BeA", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "德国工业紧固品牌，巨星旗下，家具与木结构产线用", "product": "工业气动钉枪、紧固件、装配工具", "country": "中国", "site": "https://www.bea-group.com/en/", "site_note": "已核验：BeA Group 官方钉合工具产品站"}, "DuraTech": {"name": "DuraTech", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Goldblatt": {"name": "Goldblatt", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "美国泥工与砌筑工具专业品牌，巨星旗下", "product": "抹泥刀、砌筑工具、地坪工具", "country": "中国", "site": "https://www.arrowtoolgroup.com/categories/goldblatt/", "site_note": "已纠正：Goldblatt 官方目录（Arrow Tool Group）"}, "WORKPRO": {"name": "WORKPRO", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "巨星科技自有主力品牌，走全球电商与商超渠道，性价比综合工具", "product": "手工具套装、电动工具、园林工具、存储", "country": "中国", "site": "https://workprotools.com/", "site_note": "已核验：WORKPRO 官方工具产品站；workprotool.com 是巨星品牌站"}, "OLEI": {"name": "OLEI", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "EverBrite": {"name": "EverBrite", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "PREXISO": {"name": "PREXISO", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "PONY": {"name": "PONY", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "JORGENSEN": {"name": "JORGENSEN", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "SWISS+TECH": {"name": "SWISS+TECH", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "SHEFFIELD": {"name": "SHEFFIELD", "group": "巨星科技 GreatStar", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "巨星旗下国内手工具品牌，走工业与五金渠道", "product": "手工具、量具、劳保工具", "country": "中国", "site": "", "site_note": ""}, "东成 DongCheng": {"name": "东成 DongCheng", "group": "江苏东成电动工具", "lib": "东成", "cnt": 972, "spec": 841, "nospec": 131, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.东成.png", "intro": "1995 年创立于江苏启东，国内销量连续 13 年第一；2025 年销售额 68.65 亿元，全球角磨机销量领先", "product": "角磨机、电钻、电锤、切割机、锂电平台全系", "country": "中国", "site": "https://www.dongcheng-tool.com/", "site_note": "企业站只做集团入口；品牌站含直流/交流/测量等九大品类"}, "DCA": {"name": "DCA", "group": "江苏东成电动工具", "lib": "DCA", "cnt": 113, "spec": 80, "nospec": 33, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.dca.png", "intro": "东成旗下子品牌，主打性价比与出口渠道，与主品牌分层", "product": "角磨机、电钻、切割机等交流工具", "country": "中国", "site": "http://www.dcatools.com/", "site_note": "东成集团子品牌独立站"}, "DCK": {"name": "DCK", "group": "江苏东成电动工具", "lib": "DCK", "cnt": 63, "spec": 61, "nospec": 2, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.dck.png", "intro": "东成旗下锂电专项品牌，面向电商与年轻用户，共享东成制造体系", "product": "锂电电钻、锂电角磨、锂电平台工具", "country": "中国", "site": "https://www.dcktool.com/", "site_note": "东成集团子品牌独立站"}, "WERNER": {"name": "WERNER", "group": "WernerCo 梯子集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "1922 年创立于美国，WernerCo 主力梯具品牌，北美梯具市占第一", "product": "人字梯、伸缩梯、平台梯、防坠落装备", "country": "美国", "site": "https://www.wernerco.com/", "site_note": "Cloudflare Client Challenge；产品页需浏览器校验"}, "Centaure": {"name": "Centaure", "group": "WernerCo 梯子集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "CLIMB TECH": {"name": "CLIMB TECH", "group": "WernerCo 梯子集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "duarib": {"name": "duarib", "group": "WernerCo 梯子集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Hämmerlin": {"name": "Hämmerlin", "group": "WernerCo 梯子集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "ZARGES": {"name": "ZARGES", "group": "WernerCo 梯子集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "德国梯具与箱体品牌，WernerCo 旗下，工程与航空领域使用", "product": "铝合金梯具、作业平台、航空箱", "country": "美国", "site": "https://www.zarges.com/", "site_note": "已核验：ZARGES 官方梯具/工具箱产品站"}, "Weather Guard": {"name": "Weather Guard", "group": "WernerCo 梯子集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "WernerCo 旗下车载存储品牌，工程车与皮卡改装常用", "product": "车载工具箱、货架系统、车载存储", "country": "美国", "site": "https://www.weatherguard.com/", "site_note": "已核验：WEATHER GUARD 官方车载储物产品站"}, "BAILEY": {"name": "BAILEY", "group": "WernerCo 梯子集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "WernerCo 旗下澳洲梯具品牌，主攻大洋洲市场", "product": "梯具、高空作业平台、防坠落产品", "country": "美国", "site": "", "site_note": ""}, "KOBALT": {"name": "KOBALT", "group": "Lowe's 劳氏（渠道自有品牌）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "Lowe's 独家自有品牌，2003 年推出，主打终身保修策略，仅 Lowe's 渠道销售", "product": "24V 锂电工具、手工具、工具箱、园林工具", "country": "美国", "site": "", "site_note": ""}, "BLUE HAWK": {"name": "BLUE HAWK", "group": "Lowe's 劳氏（渠道自有品牌）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "Lowe's 渠道专供入门级五金与工具品牌，价格导向", "product": "手工具、五金件、耗材", "country": "美国", "site": "", "site_note": ""}, "HUSKY": {"name": "HUSKY", "group": "The Home Depot 家得宝（渠道自有品牌）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "Home Depot 自有工具品牌，1990 年代推出，主打终身质保与性价比", "product": "手工具、工具包、工具车、存储", "country": "美国", "site": "", "site_note": ""}, "HDX": {"name": "HDX", "group": "The Home Depot 家得宝（渠道自有品牌）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "Home Depot 自有入门品牌，覆盖五金耗材与家居小工具", "product": "五金件、工具耗材、收纳", "country": "美国", "site": "", "site_note": ""}, "weed eater": {"name": "weed eater", "group": "Husqvarna 富世华集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "DAYE": {"name": "DAYE", "group": "宁波大叶园林设备", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "江苏大艺科技，以锂电扳手起家，脚手架与光伏支架、轮胎紧固场景强势，国内锂电工具市占领先", "product": "锂电冲击扳手、锂电起子电钻、锂电角磨、锂电平台", "country": "中国", "site": "https://www.daye-group.com/", "site_note": "已纠正：总表误填大艺 jsdayi.cn；大叶官网为 daye-group.com"}, "solo": {"name": "solo", "group": "宁波大叶园林设备", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "AL-KO": {"name": "AL-KO", "group": "宁波大叶园林设备", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Masport": {"name": "Masport", "group": "宁波大叶园林设备", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "MORRISON": {"name": "MORRISON", "group": "宁波大叶园林设备", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "MOWBOX": {"name": "MOWBOX", "group": "宁波大叶园林设备", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "KEN 锐奇": {"name": "KEN 锐奇", "group": "锐奇股份 KEN", "lib": "锐奇", "cnt": 55, "spec": 51, "nospec": 4, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.锐奇.png", "intro": "国内专业电动工具上市公司（锐奇股份），主打工业与专业渠道，产品偏中高端", "product": "角磨机、电钻、电锤、切割机、锂电工具", "country": "中国", "site": "http://www.ken-tools.com/", "site_note": "/product/ 404，首页即品牌产品入口"}, "VAF": {"name": "VAF", "group": "锐奇股份 KEN", "lib": "锐奇", "cnt": 55, "spec": 51, "nospec": 4, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.锐奇.png", "intro": "", "product": "", "country": "", "site": "http://www.ken-tools.com/", "site_note": "/product/ 404，首页即品牌产品入口"}, "TOPSUN 中坚": {"name": "TOPSUN 中坚", "group": "浙江中坚 TOPSUN", "lib": "中坚", "cnt": 95, "spec": 95, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/images/中坚/00aad043c82f.jpg", "intro": "浙江中坚科技（深市 002779），园林机械出口企业，自有品牌 TOPSUN/中坚，近年布局割草机器人与具身智能", "product": "油锯、割灌机、绿篱机、割草机器人、四足机器人", "country": "中国", "site": "https://www.topsunpower.cc/", "site_note": "/product/ 报错，首页即品牌产品入口"}, "DELI 得力": {"name": "DELI 得力", "group": "得力工具 Deli Tools（得力集团旗下工具品牌）", "lib": "得力", "cnt": 360, "spec": 84, "nospec": 276, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.得力.png", "intro": "", "product": "", "country": "", "site": "https://www.deli-tools.com/", "site_note": "deli.com 是集团入口；deli-tools.com 是工具品牌站"}, "BODA 博大": {"name": "BODA 博大", "group": "浙江博大 BODA", "lib": "博大", "cnt": 147, "spec": 138, "nospec": 9, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.博大.png", "intro": "", "product": "", "country": "", "site": "https://www.chinaboda.com/", "site_note": "/product/ 403，首页即品牌产品入口"}, "大艺": {"name": "大艺", "group": "江苏大艺 DAYI", "lib": "大艺", "cnt": 86, "spec": 86, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.大艺.png", "intro": "江苏大艺科技，以锂电扳手起家，脚手架与光伏支架、轮胎紧固场景强势，国内锂电工具市占领先", "product": "锂电冲击扳手、锂电起子电钻、锂电角磨、锂电平台", "country": "中国", "site": "https://jsdayi.cn/", "site_note": "/product/ 404，首页即品牌产品入口"}, "EINHELL 安海": {"name": "EINHELL 安海", "group": "安海 EINHELL", "lib": "安海", "cnt": 733, "spec": 733, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.Einhell.png", "intro": "1964 年创立于德国，DIY 与家用工具代表品牌；Power X-Change 通用电池平台覆盖 300 余款产品，欧洲商超渠道强势", "product": "锂电电钻、角磨机、园林工具、iSC 通用电池平台、焊接与空压设备", "country": "德国", "site": "https://www.einhell.de/", "site_note": "einhell.com 兼集团门户；einhell.de 纯产品目录"}, "FEIN 泛音": {"name": "FEIN 泛音", "group": "泛音 FEIN", "lib": "泛音", "cnt": 176, "spec": 176, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.FEIN.png", "intro": "1867 年创立于德国，发明世界首台手电钻与首台电动曲线锯；高端金属加工与钣金工具", "product": "角磨机、磁力钻、电剪刀、金属加工专用工具", "country": "德国", "site": "https://www.fein.com/", "site_note": "产品目录在 /tools/"}, "Greenworks 格力博": {"name": "Greenworks 格力博", "group": "格力博 Greenworks", "lib": "格力博", "cnt": 1572, "spec": 1572, "nospec": 0, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.格力博.png", "intro": "格力博（江苏）2002 年成立，2007 年切入新能源园林机械；24/40/48/60/80/82V 平台，自有品牌 greenworks、POWERWORKS，北美市占前三", "product": "24V-82V 锂电割草机、吹叶机、链锯、打草机、清洗机、园林机械", "country": "中国", "site": "https://www.greenworkstools.com/", "site_note": "集团上市主体 globetools.com；品牌站 greenworkstools.com"}, "INGCO": {"name": "INGCO", "group": "INGCO 集团", "lib": "INGCO", "cnt": 28, "spec": 27, "nospec": 1, "cover": "已覆盖", "note": "", "img": "images/src/images/INGCO/fa04eefb7d04.png", "intro": "", "product": "", "country": "", "site": "https://www.ingco.com/", "site_note": "ingcotools.com 可达但官方产品站为 ingco.com"}, "YAT": {"name": "YAT", "group": "INGCO 集团", "lib": "亚特", "cnt": 68, "spec": 0, "nospec": 68, "cover": "已覆盖", "note": "", "img": "images/src/brands/logo.亚特.png", "intro": "浙江亚特电器 2002 年成立，园林+电动工具双线；电链锯年销超 150 万台，2010 年实验室获 CNAS 认可，出口为主", "product": "电链锯、割草机、打草机、吹叶机、锂电园林工具、电动工具", "country": "中国", "site": "https://www.yattool.cn/", "site_note": "官网即品牌产品站"}, "BOJET": {"name": "BOJET", "group": "INGCO 集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "SENIX": {"name": "SENIX", "group": "INGCO 集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "CROWN": {"name": "CROWN", "group": "INGCO 集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "DWT": {"name": "DWT", "group": "INGCO 集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "TOSAN": {"name": "TOSAN", "group": "INGCO 集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "MYTOL": {"name": "MYTOL", "group": "INGCO 集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "GFORCE": {"name": "GFORCE", "group": "INGCO 集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "YARD FORCE": {"name": "YARD FORCE", "group": "INGCO 集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "佳孚": {"name": "佳孚", "group": "INGCO 集团", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Mafell": {"name": "Mafell", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "images/src/brands/logo.Mafell.svg", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "GESIPA": {"name": "GESIPA", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "铆接与紧固工具", "product": "", "country": "", "site": "", "site_note": ""}, "virax": {"name": "virax", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "MONTIPOWER": {"name": "MONTIPOWER", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Eibenstock": {"name": "Eibenstock", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "starmix": {"name": "starmix", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Steinel": {"name": "Steinel", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "1954 年创立于德国，热工具与感应照明双线，装修与工业加热常用", "product": "热风枪、热熔胶枪、LED 感应灯具、传感器", "country": "德国", "site": "https://www.steinel.de/", "site_note": "已纠正：steinel.com 是冲压公司，热风枪/传感器用 steinel.de"}, "STABILA": {"name": "STABILA", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "images/src/brands/logo.STABILA.png", "intro": "1889 年创立于德国，水平测量工具标杆，工程与装修验收常用", "product": "水平尺、激光水平仪、激光测距仪", "country": "德国", "site": "https://www.stabila.com/", "site_note": "已核验：STABILA 西德宝官方测量工具产品站"}, "Press Air": {"name": "Press Air", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "ROKAMAT": {"name": "ROKAMAT", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "holmatro": {"name": "holmatro", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "JOST": {"name": "JOST", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "edding": {"name": "edding", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "RICO": {"name": "RICO", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "SÜSEEKER": {"name": "SÜSEEKER", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "BIRCHMEIER": {"name": "BIRCHMEIER", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "园林与喷雾设备", "product": "", "country": "", "site": "", "site_note": ""}, "ENERPAC": {"name": "ENERPAC", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "BECK": {"name": "BECK", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "FELDER": {"name": "FELDER", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "iMEX": {"name": "iMEX", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "COX": {"name": "COX", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "cleancraft": {"name": "cleancraft", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "LEDLENSER": {"name": "LEDLENSER", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "LEISTER": {"name": "LEISTER", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "images/src/brands/logo.LEISTER.svg", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "AAI": {"name": "AAI", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "alcraft": {"name": "alcraft", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "ALMI": {"name": "ALMI", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "BEP": {"name": "BEP", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "fischer": {"name": "fischer", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "1948 年创立于德国，建筑锚固与加固系统专家，幕墙与结构加固常用", "product": "化学锚栓、机械锚固、建筑加固系统、门窗连接件", "country": "德国", "site": "https://www.fischer.com.cn/zh-cn", "site_note": "fischer 中国官网中文目录"}, "FÖRCH": {"name": "FÖRCH", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "HONSEL": {"name": "HONSEL", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "KÜMTERT": {"name": "KÜMTERT", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "LENA LIGHTING": {"name": "LENA LIGHTING", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "mato": {"name": "mato", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "MESTO": {"name": "MESTO", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "MK": {"name": "MK", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "ORGAPACK": {"name": "ORGAPACK", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "PERFECT PRO": {"name": "PERFECT PRO", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "images/src/brands/logo.Amprobe.png", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "PLANUM": {"name": "PLANUM", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "Rexroth": {"name": "Rexroth", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "images/src/brands/logo.Rexroth.svg", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "ROTHENBERGER": {"name": "ROTHENBERGER", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "images/src/brands/logo.ROTHENBERGER.jpg", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "SIGNODE": {"name": "SIGNODE", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "SONLUX": {"name": "SONLUX", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "steinel": {"name": "steinel", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "1954 年创立于德国，热工具与感应照明双线，装修与工业加热常用", "product": "热风枪、热熔胶枪、LED 感应灯具、传感器", "country": "德国", "site": "https://www.steinel.de/", "site_note": "已纠正：steinel.com 是冲压公司，热风枪/传感器用 steinel.de"}, "shapex": {"name": "shapex", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "TITAN": {"name": "TITAN", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "TRANSMAK": {"name": "TRANSMAK", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "WAGNER": {"name": "WAGNER", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "KEYANG 科本": {"name": "KEYANG 科本", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "韩国电动工具制造商，产品出口欧美并以 ODM 代工为主", "product": "电钻、角磨机、电锤、锂电工具", "country": "韩国", "site": "https://www.keyangtools.com/", "site_note": "已纠正：keyang.com 是公司总部站；KEYANG 电动工具产品站为 keyangtools.com"}, "WALLY": {"name": "WALLY", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "BOYI 博易": {"name": "BOYI 博易", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "HENRY YOU 恒友": {"name": "HENRY YOU 恒友", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "HOTO": {"name": "HOTO", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "小米生态链出身的设计向工具品牌，主打家用精修与颜值，电商渠道", "product": "精修螺丝刀、锂电手钻、家用工具套装、测距仪", "country": "中国", "site": "https://hototools.com/", "site_note": "已纠正：hoto.com 是不锈钢公司，小猴工具用 hototools.com"}, "LANGIRD": {"name": "LANGIRD", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "", "intro": "", "product": "", "country": "", "site": "", "site_note": ""}, "HILTI 喜利得": {"name": "HILTI 喜利得", "group": "独立品牌（未集团化）", "lib": "", "cnt": 0, "spec": 0, "nospec": 0, "cover": "缺口-无型号数据", "note": "独立品牌，图谱列示，型号库未采集", "img": "images/src/brands/logo.Hilti.png", "intro": "1941 年创立于列支敦士登，家族企业；建筑锚固与重型钻孔全球标杆，直营+租赁+服务模式，价格高", "product": "电锤、金刚石钻孔、锚栓与化学锚固、切割与拆除工具、测量系统", "country": "列支敦士登", "site": "https://www.hilti.com/", "site_note": "hilti.group 是集团；hilti.com 是产品站"}};
 
-<div class="chips" id="chips"></div>
-<main id="out"></main>
-<div class="foot">
-  数据离线内置在本项目文件夹里，手机无网络也能查。整个文件夹拷走照样能用。<br>更新数据：在 gongchengbu 仓库跑 <code>python knowledge/tools/build_kb_data.py && python knowledge/tools/build_standalone_query.py</code>
-</div>
-
-<script src="data/models.js"></script>
-<script>
-(function(){
-"use strict";
-var KB = window.KB || {};
-var IMG_BASE = "图片数据/images/";
-var STD_BASE = "";
-var PAGE = 120;
-
-var SETS = {
-  all: {label:"全部"},
-  models: {label:"电动工具型号", data:KB.models},
-  records: {label:"测试记录", data:KB.records},
-  stds: {label:"安规标准", data:KB.stds}
-};
-
-var state = {scope:"models", q:"", tokens:[], facets:{}, shown:{}, open:{}};
-
-/* ---------- 索引 ---------- */
-function hayModel(r){
-  return [r.b,r.be,r.m,r.n,r.c,r.c1,r.p,r.u,r.id].join(" ").toLowerCase();
-}
-function hayRecord(r){
-  return [r.no,r.rpt,r.model,r.who,r.dept,r.tester,r.item,r.purpose,r.res,r.prog,r.note,r.y].join(" ").toLowerCase();
-}
-function hayStd(r){
-  return [r.n,r.t,r.c,r.y,r.r].join(" ").toLowerCase();
-}
-function compact(s){ return s.replace(/[^0-9a-z\u4e00-\u9fff]+/g,""); }
-function prep(key, rows, hay){
-  for(var i=0;i<rows.length;i++){
-    rows[i]._h = hay(rows[i]).toLowerCase();
-    rows[i]._hc = compact(rows[i]._h);
-    rows[i]._i = i;
-  }
-  SETS[key].rows = rows;
-}
-if(KB.models) prep("models", KB.models.rows, hayModel);
-if(KB.records) prep("records", KB.records.rows, hayRecord);
-if(KB.stds) prep("stds", KB.stds.rows, hayStd);
-
-/* ---------- 跨库关联：产品型号 ↔ 本实验室委托 ---------- */
-/* 样机型号与产品库型号写法不完全一致（有无连字符、大小写），用 compact() 归一后精确配对；
-   对不上的多是内部试制号或电源线等物料号，不硬猜。 */
-var RECS_BY_MODEL = {}, MODELS_BY_KEY = {}, HAS_MODELS = false, HAS_RECS = false;
-var exactKey = "";   /* 跨库跳转后按型号精确匹配，避免 Z1C-FF05-26 把 -B / -XC 一起带进来 */
-function mkey(s){ return compact(String(s||"").toLowerCase()); }
-if(KB.records) { HAS_RECS = true; KB.records.rows.forEach(function(r){
-  var k = mkey(r.model); if(k) (RECS_BY_MODEL[k] || (RECS_BY_MODEL[k] = [])).push(r);
-}); }
-if(KB.models) { HAS_MODELS = true; KB.models.rows.forEach(function(r){
-  var k = mkey(r.m); if(k) (MODELS_BY_KEY[k] || (MODELS_BY_KEY[k] = [])).push(r);
-}); }
-function goBtn(label, scope, q){
-  return '<button type="button" class="xgo" data-goto="'+scope+'" data-q="'+esc(q)+
-         '" data-exact="'+esc(mkey(q))+'">'+label+'</button>';
-}
-function xBoxModel(r){
-  var rs = HAS_RECS ? RECS_BY_MODEL[mkey(r.m)] : null;
-  if(!rs) return "";
-  var ok=0, bad=0, other=0;
-  rs.forEach(function(o){ if(o.res==="合格") ok++; else if(o.res==="不合格") bad++; else other++; });
-  return '<div class="xbox">本实验室委托 <b>'+rs.length+'</b> 单：合格 '+ok+' / 不合格 '+bad+
-         (other?' / 未出结果或其他 '+other:'')+' '+goBtn("看这些委托","records", r.m)+'</div>';
-}
-function xBoxRecord(r){
-  if(!r.model || !HAS_MODELS) return "";
-  var ms = MODELS_BY_KEY[mkey(r.model)];
-  if(ms && ms.length){
-    return '<div class="xbox">产品库里有这个型号：'+esc(ms[0].b)+' '+esc(ms[0].m)+
-           (ms.length>1 ? ' 等 '+ms.length+' 条' : '')+' '+goBtn("看产品库","models", r.model)+'</div>';
-  }
-  return '<div class="xbox mute">这个型号不在产品库里（多为内部试制号、电源线等物料号）</div>';
-}
-
-/* ---------- 工具 ---------- */
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function hl(s){
-  var t = esc(s);
-  if(!state.tokens.length) return t;
-  for(var i=0;i<state.tokens.length;i++){
-    var tk = state.tokens[i].replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-    if(tk.length<2) continue;
-    t = t.replace(new RegExp("("+tk+")","ig"),"<mark>$1</mark>");
-  }
-  return t;
-}
-function num(v,suffix){ return v ? esc(v)+(suffix||"") : ""; }
-
-/* ---------- 过滤 ---------- */
-function matchRow(row, tokens){
-  for(var i=0;i<tokens.length;i++){
-    var tk = tokens[i];
-    if(row._h.indexOf(tk)>=0) continue;
-    var ck = compact(tk);
-    if(ck.length>=2 && row._hc.indexOf(ck)>=0) continue;
-    return false;
-  }
-  return true;
-}
-function facetOk(key, row){
-  var f = state.facets[key]||{};
-  for(var k in f){ if(f[k].length && f[k].indexOf(row[k])<0) return false; }
-  return true;
-}
-function query(key){
-  var set = SETS[key]; if(!set || !set.rows) return [];
-  var toks = state.tokens, out = [];
-  var mk = exactKey ? (key==="records" ? "model" : key==="models" ? "m" : "") : "";
-  for(var i=0;i<set.rows.length;i++){
-    var r = set.rows[i];
-    if(toks.length && !matchRow(r, toks)) continue;
-    if(mk && mkey(r[mk])!==exactKey) continue;
-    if(!facetOk(key, r)) continue;
-    out.push(r);
-  }
-  return out;
-}
-
-/* ---------- 分面定义 ---------- */
-var FACETS = {
-  models: [{k:"t",label:"品牌类型",vals:["国内","国外"]},
-           {k:"b",label:"品牌",from:"brands"},
-           {k:"c",label:"品类",from:"field"},
-           {k:"p",label:"电源",from:"field"}],
-  records:[{k:"y",label:"年度",vals:["2024","2025","2026"]},
-           {k:"item",label:"测试项目",from:"field"},
-           {k:"res",label:"结果",vals:["合格","不合格","—"]},
-           {k:"dept",label:"部门",from:"field"}],
-  stds:   [{k:"c",label:"目录",from:"field"},
-           {k:"r",label:"可读性",from:"field"}]
-};
-function facetValues(key, f){
-  var set = SETS[key], vals = [];
-  if(f.vals) return f.vals.map(function(v){return [v, count(key,f.k,[v])];});
-  var c = {};
-  for(var i=0;i<set.rows.length;i++){
-    var v = set.rows[i][f.k]; if(!v) continue; c[v]=(c[v]||0)+1;
-  }
-  vals = Object.keys(c).sort(function(a,b){return c[b]-c[a];}).slice(0,20);
-  return vals.map(function(v){return [v, c[v]];});
-}
-function count(key, fk, sel){
-  var set = SETS[key], n=0, toks=state.tokens;
-  for(var i=0;i<set.rows.length;i++){
-    var r=set.rows[i];
-    if(sel.indexOf(r[fk])<0) continue;
-    if(toks.length && !matchRow(r,toks)) continue;
-    n++;
-  }
-  return n;
-}
-
-/* ---------- 行渲染 ---------- */
-function rowModels(r){
-  var b = [];
-  b.push('<span class="badge '+(r.t==="国外"?"fg":"cn")+'">'+esc(r.b)+"</span>");
-  if(r.c) b.push('<span class="badge">'+esc(r.c)+'</span>');
-  if(r.p) b.push('<span class="badge">'+esc(r.p)+'</span>');
-  var spec = [];
-  if(r.v) spec.push("电压 "+num(r.v,"V"));
-  if(r.w) spec.push("功率 "+num(r.w,"W"));
-  if(r.tq) spec.push("扭矩 "+num(r.tq,"N·m"));
-  if(r.rpm) spec.push("转速 "+num(r.rpm));
-  if(r.j) spec.push("冲击 "+num(r.j,"J"));
-  if(r.kg) spec.push("重量 "+num(r.kg,"kg"));
-  var l2 = spec.length? spec : [r.c1||"", r.n];
-  var key = /^\D*-?\d{9,}$/.test(r.m||"") ? (r.n||r.m) : (r.m||"(无型号)");
-  var title = r.n||"";
-  if(r.m && title.indexOf(r.m)===0) title = title.slice(r.m.length).replace(/^[\s\-_()（）]+/, "");
-  return '<div class="row" data-k="models" data-i="'+r._i+'">'+
-    '<div class="l1"><span class="key">'+hl(key)+'</span>'+
-    '<span class="title">'+hl(title)+'</span></div>'+
-    '<div class="l2">'+b.join("")+
-      '<span>'+(l2||[]).slice(0,4).map(function(s){return esc(s);}).filter(Boolean).join(" · ")+'</span>'+
-      (r.img?'<span class="badge ok">有图</span>':'')+
-    '</div></div>';
-}
-function rowRecords(r){
-  var b = ['<span class="badge">'+esc(r.y||"—")+'</span>'];
-  if(r.item) b.push('<span class="badge">'+esc(r.item)+'</span>');
-  if(r.res==="合格") b.push('<span class="badge ok">合格</span>');
-  else if(r.res && r.res!=="—") b.push('<span class="badge bad">'+hl(r.res)+'</span>');
-  if(r.over) b.push('<span class="badge warn">超期</span>');
-  return '<div class="row" data-k="records" data-i="'+r._i+'">'+
-    '<div class="l1"><span class="key">'+hl(r.rpt||r.no||"(无编号)")+'</span>'+
-    '<span class="title">'+hl(r.model)+'</span></div>'+
-    '<div class="l2">'+b.join("")+
-      '<span>'+esc([r.dept,r.who,r.tester,r.prog].filter(Boolean).join(" · "))+'</span>'+
-    '</div></div>';
-}
-function rowStds(r){
-  var b = ['<span class="badge">'+esc(r.c)+'</span>'];
-  if(r.y) b.push('<span class="badge">'+esc(r.y)+'</span>');
-  if(r.r==="可全文检索") b.push('<span class="badge ok">'+esc(r.r)+'</span>');
-  else if(r.r) b.push('<span class="badge warn">'+esc(r.r)+'</span>');
-  return '<div class="row" data-k="stds" data-i="'+r._i+'">'+
-    '<div class="l1"><span class="key">'+hl(r.n||"(无编号)")+'</span>'+
-    '<span class="title">'+hl(r.t)+'</span></div>'+
-    '<div class="l2">'+b.join("")+
-      '<span>'+esc([r.pg?r.pg+"页":"", r.mdl?"有全文":"", r.ol?"有原件":""].filter(Boolean).join(" · "))+'</span>'+
-    '</div></div>';
-}
-var RENDER = {models:rowModels, records:rowRecords, stds:rowStds};
-
-function detailModels(r){
-  var img = r.img ? '<img loading="lazy" src="'+IMG_BASE+encodeURI(r.img)+'" alt="'+esc(r.b)+' 产品图">' : "";
-  var dl = [];
-  function kv(k,v){ if(v) dl.push("<dt>"+k+"</dt><dd>"+esc(v)+"</dd>"); }
-  kv("品牌", r.b+(r.be?" / "+r.be:"")+"（"+r.t+"）");
-  kv("型号", r.m);
-  kv("商品ID", r.id);
-  kv("分类", [r.c, r.c1].filter(Boolean).join(" / "));
-  kv("电源", r.p);
-  kv("额定电压", r.v && r.v+" V");
-  kv("额定功率", r.w && r.w+" W");
-  kv("额定转矩", r.tq && r.tq+" N·m");
-  kv("空载转速", r.rpm && r.rpm+" r/min");
-  kv("冲击频率", r.bpm && r.bpm+" 次/min");
-  kv("冲击能量", r.j && r.j+" J");
-  kv("重量", r.kg && r.kg+" kg");
-  kv("电池", [r.ah&&r.ah+"Ah", r.bv&&r.bv+"V"].filter(Boolean).join(" / "));
-  var html = img + "<dl>"+dl.join("");
-  if(r.u) html += "<dt>官网</dt><dd><a href=\""+esc(r.u)+"\" target=\"_blank\" rel=\"noopener\">"+esc(r.u)+"</a></dd>";
-  html += "</dl>";
-  return html + xBoxModel(r) + (r.s ? "<pre>"+esc(r.s)+"</pre>" : "<div class='hint' style='color:#4a5c68'>该型号未抓到规格参数。</div>");
-}
-function detailRecords(r){
-  var dl=[];
-  function kv(k,v){ if(v) dl.push("<dt>"+k+"</dt><dd>"+esc(v)+"</dd>"); }
-  kv("合同编号", r.no); kv("报告编号", r.rpt); kv("样机型号", r.model);
-  kv("数量", r.qty); kv("测试项目", r.item); kv("测试目的", r.purpose);
-  kv("委托部门", r.dept); kv("委托人", r.who); kv("测试人员", r.tester);
-  kv("流程日期", r.date); kv("测试进度", r.prog);
-  kv("预计完成", r.due); kv("实际完成", r.done);
-  kv("测试结果", r.res); kv("绩效", r.day && r.day+" 天");
-  kv("备注", r.note);
-  return "<dl>"+dl.join("")+"</dl>" + xBoxRecord(r);
-}
-function detailStds(r){
-  var links=[];
-  if(r.md) links.push('<a href="'+STD_BASE+encodeURI(r.md)+'" target="_blank" rel="noopener">查看全文 Markdown</a>');
-  if(r.o) links.push('<a href="'+esc(r.o)+'" target="_blank" rel="noopener">原件 '+esc(r.ol||"PDF")+'</a>');
-  links.push('<a href="'+STD_BASE+'safety-cards.html" target="_blank" rel="noopener">25 张卡片（离线阅读）</a>');
-  var dl=[];
-  function kv(k,v){ if(v) dl.push("<dt>"+k+"</dt><dd>"+esc(v)+"</dd>"); }
-  kv("标准号", r.n); kv("名称", r.t); kv("年份", r.y); kv("状态", r.s);
-  kv("页数", r.pg); kv("可读性", r.r); kv("所在目录", r.c);
-  return "<dl>"+dl.join("")+"</dl><p>"+links.join(" ｜ ")+"</p>";
-}
-var DETAIL = {models:detailModels, records:detailRecords, stds:detailStds};
-
-/* ---------- 渲染 ---------- */
-function anyFacet(){
-  for(var k in state.facets){ for(var f in state.facets[k]){ if(state.facets[k][f].length) return true; } }
-  return false;
-}
-function scopeKeys(){
-  return state.scope==="all" ? ["models","records","stds"] : [state.scope];
-}
-function brandPanel(){
-  var d = SETS.models.data; if(!d || !d.brands) return "";
-  var cov = d.coverage || {};
-  var groups = {国内:[], 国外:[]};
-  d.brands.forEach(function(b){ (groups[b.type]||(groups[b.type]=[])).push(b); });
-  var html = '<section class="group"><div class="ghead"><h2>品牌覆盖</h2>'+
-    '<span class="cnt">国内 '+(cov["国内"]||0)+' 个 · 国外 '+(cov["国外"]||0)+' 个 · 型号 '+d.rows.length+' 条</span></div>'+
-    '<div style="padding:12px 14px">';
-  ["国内","国外"].forEach(function(t){
-    html += '<div style="margin-bottom:10px"><div style="font-weight:700;color:#143643;font-size:14px;margin-bottom:6px">'+t+'品牌</div><div class="blist">';
-    groups[t].forEach(function(b){
-      html += '<button class="chip" data-fk="b" data-fset="models" data-fv="'+esc(b.name)+'">'+
-        esc(b.name)+'<small>'+b.count+'</small></button>';
-    });
-    if(t==="国外" && cov["待补国外"] && cov["待补国外"].length){
-      html += '<span class="todo">待补：'+esc(cov["待补国外"].join("、"))+'</span>';
-    }
-    html += '</div></div>';
-  });
-  html += '<p style="font-size:13px;color:#4a5c68;margin:6px 0 0">点品牌名直接筛出该品牌全部型号。现为 21 家公司 / 30 个品牌文件：东成集团单列，国内 10 家 + 国外 10 家（安海已补采）。</p>';
-  return html + '</div></section>';
-}
-function render(){
-  var out = document.getElementById("out");
-  var html = "", total = 0;
-  var keys = scopeKeys();
-  for(var i=0;i<keys.length;i++){
-    var k = keys[i], set = SETS[k];
-    if(!set || !set.rows) continue;
-    var rows = query(k);
-    total += rows.length;
-    if(state.scope==="all" && !rows.length) continue;
-    var limit = state.scope==="all" ? 25 : (state.shown[k]||PAGE);
-    var body = rows.slice(0,limit).map(function(r){return RENDER[k](r);}).join("");
-    var more = "";
-    if(state.scope!=="all" && rows.length>limit){
-      more = '<div class="pager"><button type="button" data-more="'+k+'">加载更多（还有 '+
-             (rows.length-limit)+' 条）</button></div>';
-    }
-    html += '<section class="group"><div class="ghead" data-scope="'+k+'"><h2>'+
-      set.label+'</h2><span class="cnt">'+rows.length+' 条</span>'+
-      (state.scope==="all" && rows.length>limit ?
-        '<span class="more">点击看全部 '+rows.length+' 条 →</span>':
-        (state.scope==="all"?'<span class="more">点击进入</span>':''))+
-      '</div>'+(body||'<div class="empty">没有匹配结果</div>')+more+'</section>';
-  }
-  if((state.scope==="models"||state.scope==="all") && !state.tokens.length && !anyFacet()) html = brandPanel() + html;
-  if(!html){
-    html = '<div class="empty"><b>没有匹配结果</b>换个写法试试（型号里的 - 和空格可以省，比如 FF-100A 直接输 FF100A）。'+
-      '<br>已收录：17 个电动工具品牌（国内 10 / 国外 7）、3601 条测试委托记录、2101 条标准目录 + 25 张速查卡片。'+
-      '<br>可以试：DCJZ16、62841、GC250、不合格、超期、温升…</div>';
-  }
-  if(exactKey){
-    html = '<div class="xbar">已按这个型号精确匹配，相近写法（如加 -B、-XC 的变型）没混进来'+
-           '<button type="button" data-loose="1">包含相近型号</button></div>' + html;
-  }
-  out.innerHTML = html;
-  document.getElementById("hint").innerHTML =
-    state.tokens.length ? '“'+esc(state.q)+'” 命中 <b>'+total+'</b> 条' :
-    anyFacet() ? '已筛选 <b>'+total+'</b> 条（清空筛选看全部）' :
-    '内置 '+(SETS[state.scope].rows||[]).length+' 条'+SETS[state.scope].label+'，输入即查。';
-  renderTabs(); renderChips();
-  restoreOpen();
-}
-function renderTabs(){
-  var el = document.getElementById("tabs"), html="";
-  ["models"].forEach(function(k){
-    var n = k==="all" ? "" : " " + (SETS[k].rows?SETS[k].rows.length:0);
-    html += '<button class="tab" role="tab" data-scope="'+k+'" aria-selected="'+
-      (state.scope===k)+'">'+SETS[k].label+'<small>'+n+'</small></button>';
-  });
-  el.innerHTML = html;
-}
-function renderChips(){
-  var el = document.getElementById("chips"), html="";
-  var keys = state.scope==="all" ? [] : [state.scope];
-  var slim = state.tokens.length && !anyFacet() && !state.allChips;
-  keys.forEach(function(k){
-    FACETS[k].forEach(function(f){
-      var sel = (state.facets[k]||{})[f.k]||[];
-      var vals = facetValues(k,f);
-      if(slim) vals = vals.slice(0,6);
-      vals.forEach(function(pair){
-        if(!sel.length && pair[1]<3 && f.k!=="t") return;
-        var on = sel.indexOf(pair[0])>=0;
-        html += '<button class="chip'+(on?" on":"")+'" data-fk="'+f.k+'" data-fv="'+
-          esc(pair[0])+'" data-fset="'+k+'">'+esc(pair[0])+'<small>'+pair[1]+'</small></button>';
-      });
-    });
-  });
-  if(anyFacet()) html += '<button class="chip" data-clear="1">清空筛选 ×</button>';
-  if(slim) html += '<button class="chip" data-allchips="1">更多筛选 ▾</button>';
-  else if(state.tokens.length) html += '<button class="chip" data-allchips="1">收起筛选 ▴</button>';
-  el.innerHTML = html;
-}
-function restoreOpen(){
-  var out = document.getElementById("out");
-  Object.keys(state.open).forEach(function(id){
-    if(!state.open[id]) return;
-    var p = id.split(":");
-    var row = out.querySelector('.row[data-k="'+p[0]+'"][data-i="'+p[1]+'"]');
-    if(!row) return;
-    var div = document.createElement("div");
-    div.className = "detail"; div.id = "d-"+id;
-    div.innerHTML = DETAIL[p[0]](SETS[p[0]].rows[+p[1]]);
-    row.parentNode.insertBefore(div, row.nextSibling);
-  });
-}
-
-/* ---------- 事件 ---------- */
-var t=null;
-function onInput(){
-  var v = document.getElementById("q").value;
-  clearTimeout(t);
-  t = setTimeout(function(){
-    state.q = v.trim();
-    state.tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-    exactKey = "";
-    state.shown = {};
-    state.open = {};
-    render();
-  }, 140);
-}
-document.getElementById("q").addEventListener("input", onInput);
-document.getElementById("q").addEventListener("search", onInput);
-document.getElementById("go").addEventListener("click", function(){
-  state.q = document.getElementById("q").value.trim();
-  state.tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-  exactKey = "";
-  render();
-});
-document.getElementById("q").addEventListener("keydown", function(e){
-  if(e.key==="Enter"){ e.preventDefault(); }
-});
-document.getElementById("tabs").addEventListener("click", function(e){
-  var b = e.target.closest("[data-scope]"); if(!b) return;
-  state.scope = b.getAttribute("data-scope"); state.shown={}; state.open={};
-  exactKey = "";
-  render();
-  window.scrollTo(0, 0);
-});
-document.getElementById("chips").addEventListener("click", function(e){
-  var b = e.target.closest(".chip"); if(!b) return;
-  if(b.getAttribute("data-clear")){ state.facets={}; render(); return; }
-  if(b.getAttribute("data-allchips")){ state.allChips = !state.allChips; renderChips(); return; }
-  var k=b.getAttribute("data-fset"), f=b.getAttribute("data-fk"), v=b.getAttribute("data-fv");
-  var arr = state.facets[k]||(state.facets[k]={});
-  var cur = arr[f]||(arr[f]=[]);
-  var i = cur.indexOf(v);
-  if(i>=0) cur.splice(i,1); else cur.push(v);
-  state.shown={}; state.open={}; render();
-});
-document.getElementById("out").addEventListener("click", function(e){
-  var chip = e.target.closest("#out .chip");
-  if(chip){
-    var fk = chip.getAttribute("data-fk"), fv = chip.getAttribute("data-fv");
-    var fs = chip.getAttribute("data-fset");
-    var arr = state.facets[fs]||(state.facets[fs]={});
-    var cur = arr[fk]||(arr[fk]=[]);
-    var idx = cur.indexOf(fv);
-    if(idx>=0) cur.splice(idx,1); else cur.push(fv);
-    state.scope = "models"; state.shown={}; state.open={};
-    render(); return;
-  }
-  var more = e.target.closest("[data-more]");
-  if(more){
-    var k = more.getAttribute("data-more");
-    state.shown[k] = (state.shown[k]||PAGE) + PAGE*2;
-    render(); return;
-  }
-  var go = e.target.closest("[data-goto]");
-  if(go){
-    state.scope = go.getAttribute("data-goto");
-    state.q = go.getAttribute("data-q")||"";
-    state.tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-    exactKey = go.getAttribute("data-exact")||"";
-    document.getElementById("q").value = state.q;
-    state.facets={}; state.shown={}; state.open={};
-    render(); window.scrollTo(0,0); return;
-  }
-  if(e.target.closest("[data-loose]")){ exactKey = ""; render(); return; }
-  var head = e.target.closest(".ghead");
-  if(head && state.scope==="all" && head.getAttribute("data-scope")){
-    state.scope = head.getAttribute("data-scope"); state.shown={}; state.open={};
-    render(); return;
-  }
-  var row = e.target.closest(".row"); if(!row) return;
-  if(e.target.closest("a")) return;
-  var k=row.getAttribute("data-k"), i=row.getAttribute("data-i"), id=k+":"+i;
-  var ex = document.getElementById("d-"+id);
-  if(ex){ ex.parentNode.removeChild(ex); state.open[id]=false; }
-  else { state.open[id]=true; restoreOpenOne(id, row); }
-});
-function restoreOpenOne(id, row){
-  var p = id.split(":");
-  var div = document.createElement("div");
-  div.className="detail"; div.id="d-"+id;
-  div.innerHTML = DETAIL[p[0]](SETS[p[0]].rows[+p[1]]);
-  row.parentNode.insertBefore(div, row.nextSibling);
-}
-document.addEventListener("keydown", function(e){
-  if(e.key==="/" && document.activeElement!==document.getElementById("q")){
-    e.preventDefault(); document.getElementById("q").focus();
-  }
-});
-
-var params = new URLSearchParams(location.search);
-state.scope = "models";
-if(params.get("q")){
-  state.q = params.get("q");
-  state.tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-  document.getElementById("q").value = params.get("q");
-}
-
-if(!(SETS["models"].rows||[]).length){
-  document.getElementById("out").innerHTML =
-    '<div class="empty"><b>还没有数据文件</b>本项目缺少 <code>查询数据/models.js</code>，在 gongchengbu 仓库重跑 <code>python knowledge/tools/build_standalone_query.py</code> 重新生成</div>';
-  renderTabs();
-} else {
-  render();
-}
-if(window.innerWidth > 900) document.getElementById("q").focus();
-})();
+document.querySelectorAll('.bchip').forEach(el=>el.addEventListener('click',()=>{
+  const d=BD[el.dataset.b]; if(!d)return;
+  const img=d.img?`<img class="mimg" src="${d.img}" alt="">`:'';
+  const site=d.site?`<a href="${d.site}" target="_blank" rel="noopener">${d.site.replace(/^https?:\/\//,'').replace(/\/$/,'')} ↗</a>`:'—';
+  // 查询页里品牌字段是型号库品牌名(lib，多为中文)，图谱英文名搜不到；优先用 lib。
+  const qkey=d.lib||d.name;
+  const query=`<a href="query.html?q=${encodeURIComponent(qkey)}">查询该品牌型号 ↗</a>`;
+  const rows=[
+    ['所属集团',d.group+(d.country?' · '+d.country:'')],['型号库品牌',d.lib||'—'],
+    ['已入库型号',d.cnt?d.cnt+' 条':'无'],
+    ['有规格 / 无规格',d.cnt?`${d.spec} / ${d.nospec}`:'—'],['覆盖状态',d.cover||'—'],
+    ['品牌官网',site],['查询数据',query]
+  ].map(r=>`<div class="mrow"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
+  const intro=d.intro?`<div class="mpara"><b>品牌简介</b><p>${d.intro}</p></div>`:'';
+  const product=d.product?`<div class="mpara"><b>主营产品</b><p>${d.product}</p></div>`:'';
+  const note=d.site_note?`<div class="mnote">官网说明：${d.site_note}</div>`:'';
+  document.getElementById('mbody').innerHTML=`<h3>${d.name}</h3><div class="mgrp">${d.group}</div>${img}${intro}${product}${rows}${note}`;
+  document.getElementById('bmodal').classList.add('on');
+}));
+document.getElementById('mclose').onclick=()=>document.getElementById('bmodal').classList.remove('on');
+document.getElementById('bmodal').onclick=function(e){if(e.target===this)this.classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('bmodal').classList.remove('on')});
 </script>
-<script src="../assets/js/app-mobile.js?v=20261124"></script>
-</body>
-</html>
+</main><div class="foot">数据离线内置在本文件夹；点击顶部「型号查询」进入独立查询页。</div>
+</body></html>
